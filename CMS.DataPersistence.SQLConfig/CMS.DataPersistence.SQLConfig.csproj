@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CMS.DataPersistence.SQLConfig</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="Ao.Stock">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Stock.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.DataPersistence\CMS.DataPersistence.csproj" />
+    <Reference Include="Pomelo.EntityFrameworkCore.MySql">
+      <HintPath>..\..\CMS Editor 25H2\host\Pomelo.EntityFrameworkCore.MySql.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.dll</HintPath>
+    </Reference>
+    <Reference Include="SqlKata">
+      <HintPath>..\..\CMS Editor 25H2\host\SqlKata.dll</HintPath>
+    </Reference>
+    <Reference Include="DatabaseSchemaReader">
+      <HintPath>..\..\CMS Editor 25H2\host\DatabaseSchemaReader.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.SqlServer">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Oracle.EntityFrameworkCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Oracle.EntityFrameworkCore.dll</HintPath>
+    </Reference>
+    <Reference Include="Npgsql.EntityFrameworkCore.PostgreSQL">
+      <HintPath>..\..\CMS Editor 25H2\host\Npgsql.EntityFrameworkCore.PostgreSQL.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.Sqlite">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.Sqlite.dll</HintPath>
+    </Reference>
+    <Reference Include="MySqlConnector">
+      <HintPath>..\..\CMS Editor 25H2\host\MySqlConnector.dll</HintPath>
+    </Reference>
+    <Reference Include="Npgsql">
+      <HintPath>..\..\CMS Editor 25H2\host\Npgsql.dll</HintPath>
+    </Reference>
+    <Reference Include="Oracle.ManagedDataAccess">
+      <HintPath>..\..\CMS Editor 25H2\host\Oracle.ManagedDataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.Sqlite">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Data.Sqlite.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.SqlClient">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Data.SqlClient.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="CMS.Supervisor.Views.Windows.KeyActivationView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:CMS.Supervisor.Views.Windows" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:dlang="clr-namespace:CMS.Supervisor" xmlns:lang="https://github.com/Cricle/Ao.Lang" xmlns:input="clr-namespace:System.Windows.Input;assembly=PresentationCore" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Height="200" Width="442" WindowStyle="None" AllowsTransparency="True" ResizeMode="NoResize" MinHeight="0" WindowStartupLocation="CenterScreen" BorderThickness="0" Background="{x:Null}">
+  <Border Background="#2E2E2E" CornerRadius="6" BorderThickness="0" BorderBrush="{x:Null}">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <TextBlock Margin="30,33,30,0" FontWeight="Regular">
+        <TextBlock.Text>
+          <wpf:Lang xmlns:wpf="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="KeyActivation:Title" />
+        </TextBlock.Text>
+      </TextBlock>
+      <Grid Row="1" HorizontalAlignment="Center">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <FrameworkElement.Resources>
+          <ResourceDictionary>
+            <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}">
+              <Setter Property="Text" Value="-" />
+              <Setter Property="VerticalAlignment" Value="Center" />
+              <Setter Property="Margin" Value="6,0" />
+            </Style>
+          </ResourceDictionary>
+        </FrameworkElement.Resources>
+        <Border Style="{StaticResource Border.NoTrigger}">
+          <controls:TextBox xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" Name="Key1" Style="{StaticResource TextBox.NoTrigger}" TextBox.MaxLength="4" input:InputMethod.IsInputMethodEnabled="False" TextChanged="Key1_TextChanged" />
+        </Border>
+        <TextBlock Grid.Column="1" />
+        <Border Style="{StaticResource Border.NoTrigger}" Grid.Column="2">
+          <wui:TextBox Name="Key2" Style="{StaticResource TextBox.NoTrigger}" TextBox.MaxLength="4" input:InputMethod.IsInputMethodEnabled="False" TextChanged="Key2_TextChanged" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" />
+        </Border>
+        <TextBlock Grid.Column="3" />
+        <Border Style="{StaticResource Border.NoTrigger}" Grid.Column="4">
+          <wui:TextBox Name="Key3" Style="{StaticResource TextBox.NoTrigger}" TextBox.MaxLength="4" input:InputMethod.IsInputMethodEnabled="False" TextChanged="Key3_TextChanged" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" />
+        </Border>
+        <TextBlock Grid.Column="5" />
+        <Border Style="{StaticResource Border.NoTrigger}" Grid.Column="6">
+          <wui:TextBox Name="Key4" Style="{StaticResource TextBox.NoTrigger}" TextBox.MaxLength="4" input:InputMethod.IsInputMethodEnabled="False" TextChanged="Key4_TextChanged" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" />
+        </Border>
+      </Grid>
+      <Border Grid.Row="2" Padding="30,15" Background="#373737">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition />
+          </Grid.ColumnDefinitions>
+          <controls:Button Control.Background="#80B9EE" Width="181" Control.Foreground="#000000" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" Click="Active">
+            <ContentControl.Content>
+              <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="KeyActivation:Active" />
+            </ContentControl.Content>
+          </controls:Button>
+          <wui:Button Control.Background="#464646" Width="181" Control.Foreground="#E7E7E7" Grid.Column="1" Margin="10,0,0,0" Click="Cancel" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+            <ContentControl.Content>
+              <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="KeyActivation:Cancel" />
+            </ContentControl.Content>
+          </wui:Button>
+        </Grid>
+      </Border>
+    </Grid>
+  </Border>
+</Window>

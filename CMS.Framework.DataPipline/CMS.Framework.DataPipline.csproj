@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>CMS.Framework.DataPipline</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="Autofac">
+      <HintPath>..\..\CMS Editor 25H2\host\Autofac.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.EventBus\CMS.EventBus.csproj" />
+    <Reference Include="MiniExcel">
+      <HintPath>..\..\CMS Editor 25H2\host\MiniExcel.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\CMS Editor 25H2\host\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Quartz">
+      <HintPath>..\..\CMS Editor 25H2\host\Quartz.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Abstractions\CMS.Unit.RuntimeValue.Abstractions.csproj" />
+    <ProjectReference Include="..\SYC.Threading\SYC.Threading.csproj" />
+    <Reference Include="DynamicExpresso.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\DynamicExpresso.Core.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Models\CMS.Unit.RuntimeValue.Models.csproj" />
+    <Reference Include="NLog">
+      <HintPath>..\..\CMS Editor 25H2\host\NLog.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

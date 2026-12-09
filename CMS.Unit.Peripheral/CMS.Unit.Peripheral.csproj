@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CMS.Unit.Peripheral</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\CMS.Unit.Peripheral.Models\CMS.Unit.Peripheral.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Peripheral.Abstractions\CMS.Unit.Peripheral.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Framework.DataPipline\CMS.Framework.DataPipline.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Abstractions\CMS.Unit.RuntimeValue.Abstractions.csproj" />
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\SYC.Threading\SYC.Threading.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Peripheral.Respository.Abstractions\CMS.Unit.Peripheral.Respository.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Models\CMS.Unit.RuntimeValue.Models.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Repository\CMS.Framework.Repository.csproj" />
+    <Reference Include="Microsoft.EntityFrameworkCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

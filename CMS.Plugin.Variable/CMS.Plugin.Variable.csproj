@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>CMS.Plugin.Variable</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\CMS.Project\CMS.Project.csproj" />
+    <ProjectReference Include="..\SYC.SIOT.Client.Http\SYC.SIOT.Client.Http.csproj" />
+    <ProjectReference Include="..\SYC.SIOT.Client\SYC.SIOT.Client.csproj" />
+    <Reference Include="Structing.Web">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.Web.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\SYC.Plugin\SYC.Plugin.csproj" />
+    <Reference Include="Structing.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.Core.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.Variable\CMS.Framework.Variable.csproj" />
+    <Reference Include="CsvHelper">
+      <HintPath>..\..\CMS Editor 25H2\host\CsvHelper.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Variable.Models\CMS.Unit.Variable.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Models\CMS.Unit.RuntimeValue.Models.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Expression\CMS.Framework.Expression.csproj" />
+    <Reference Include="MiniExcel">
+      <HintPath>..\..\CMS Editor 25H2\host\MiniExcel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.Versioning">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.AspNetCore.Mvc.Versioning.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Variable.Abstractions\CMS.Unit.Variable.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Repository.Abstractions\CMS.Unit.Variable.Repository.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.ConfigDb.UnitOfWork\CMS.ConfigDb.UnitOfWork.csproj" />
+    <Reference Include="Ao.Lang">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Lang.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Base.Core\CMS.Unit.Base.Core.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Abstractions\CMS.Unit.RuntimeValue.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.HistoricArchive.Abstractions\CMS.Unit.HistoricArchive.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue\CMS.Unit.RuntimeValue.csproj" />
+    <ProjectReference Include="..\CMS.Unit.HistoricArchive.Models\CMS.Unit.HistoricArchive.Models.csproj" />
+    <Reference Include="Structing">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.dll</HintPath>
+    </Reference>
+    <Reference Include="Structing.AspNetCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.AspNetCore.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.Repository\CMS.Framework.Repository.csproj" />
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\CMS Editor 25H2\host\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework\CMS.Framework.csproj" />
+  </ItemGroup>
+</Project>

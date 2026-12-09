@@ -1,0 +1,194 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>CMS.Core</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\CMS.Project\CMS.Project.csproj" />
+    <ProjectReference Include="..\CMS.Unit.View.Models\CMS.Unit.View.Models.csproj" />
+    <ProjectReference Include="..\CMS.ConfigDb\CMS.ConfigDb.csproj" />
+    <Reference Include="Structing.Web">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.Web.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\SYC.Plugin\SYC.Plugin.csproj" />
+    <Reference Include="Structing.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Diagnostics.Traces">
+      <HintPath>..\..\CMS Editor 25H2\host\Diagnostics.Traces.dll</HintPath>
+    </Reference>
+    <Reference Include="Diagnostics.Traces.DuckDB">
+      <HintPath>..\..\CMS Editor 25H2\host\Diagnostics.Traces.DuckDB.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.Diagnostics.DuckDB\CMS.Framework.Diagnostics.DuckDB.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Diagnostics\CMS.Framework.Diagnostics.csproj" />
+    <ProjectReference Include="..\CMS.Framework.AspNetCore\CMS.Framework.AspNetCore.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Authorization\CMS.Framework.Authorization.csproj" />
+    <Reference Include="Ao.Stock">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Stock.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.DataPersistence\CMS.DataPersistence.csproj" />
+    <Reference Include="Pomelo.EntityFrameworkCore.MySql">
+      <HintPath>..\..\CMS Editor 25H2\host\Pomelo.EntityFrameworkCore.MySql.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.SqlServer">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.Sqlite">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.Sqlite.dll</HintPath>
+    </Reference>
+    <Reference Include="Npgsql.EntityFrameworkCore.PostgreSQL">
+      <HintPath>..\..\CMS Editor 25H2\host\Npgsql.EntityFrameworkCore.PostgreSQL.dll</HintPath>
+    </Reference>
+    <Reference Include="Oracle.EntityFrameworkCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Oracle.EntityFrameworkCore.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.dll</HintPath>
+    </Reference>
+    <Reference Include="RedLockNet.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\RedLockNet.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="StackExchange.Redis">
+      <HintPath>..\..\CMS Editor 25H2\host\StackExchange.Redis.dll</HintPath>
+    </Reference>
+    <Reference Include="Ao.Lang">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Lang.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.Expression\CMS.Framework.Expression.csproj" />
+    <Reference Include="Swashbuckle.AspNetCore.SwaggerUI">
+      <HintPath>..\..\CMS Editor 25H2\host\Swashbuckle.AspNetCore.SwaggerUI.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.DataPersistence.SQLConfig\CMS.DataPersistence.SQLConfig.csproj" />
+    <Reference Include="Microsoft.Data.Sqlite">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Data.Sqlite.dll</HintPath>
+    </Reference>
+    <Reference Include="OpenTelemetry">
+      <HintPath>..\..\CMS Editor 25H2\host\OpenTelemetry.dll</HintPath>
+    </Reference>
+    <Reference Include="Swashbuckle.AspNetCore.SwaggerGen">
+      <HintPath>..\..\CMS Editor 25H2\host\Swashbuckle.AspNetCore.SwaggerGen.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\SYC.Tool.Redis.Extensions\SYC.Tool.Redis.Extensions.csproj" />
+    <Reference Include="Microsoft.OpenApi">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.OpenApi.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Environment\CMS.Environment.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Repository.Abstractions\CMS.Unit.Variable.Repository.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Models\CMS.Unit.Variable.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Models\CMS.Unit.RuntimeValue.Models.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Variable\CMS.Framework.Variable.csproj" />
+    <ProjectReference Include="..\CMS.RuntimeDb.Models\CMS.RuntimeDb.Models.csproj" />
+    <ProjectReference Include="..\CMS.RuntimeDb.UnitOfWork\CMS.RuntimeDb.UnitOfWork.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Authority.Repository\CMS.Unit.Authority.Repository.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Abstractions\CMS.Unit.RuntimeValue.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.RuntimeDb\CMS.RuntimeDb.csproj" />
+    <Reference Include="Microsoft.IdentityModel.Tokens">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.IdentityModel.Tokens.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IdentityModel.Tokens.Jwt">
+      <HintPath>..\..\CMS Editor 25H2\host\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog">
+      <HintPath>..\..\CMS Editor 25H2\host\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Diagnostics.NETCore.Client">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Diagnostics.NETCore.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Diagnostics.Generator.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\Diagnostics.Generator.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.Versioning">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.AspNetCore.Mvc.Versioning.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\CMS Editor 25H2\host\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.Login\CMS.Framework.Login.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Authority\CMS.Unit.Authority.csproj" />
+    <Reference Include="MediatR">
+      <HintPath>..\..\CMS Editor 25H2\host\MediatR.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Authority.Models\CMS.Unit.Authority.Models.csproj" />
+    <Reference Include="SecurityLogin">
+      <HintPath>..\..\CMS Editor 25H2\host\SecurityLogin.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.Models\CMS.Framework.Models.csproj" />
+    <Reference Include="MediatR.Contracts">
+      <HintPath>..\..\CMS Editor 25H2\host\MediatR.Contracts.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Log.Models\CMS.Unit.Log.Models.csproj" />
+    <Reference Include="Structing">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.dll</HintPath>
+    </Reference>
+    <Reference Include="Structing.AspNetCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.AspNetCore.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.ConfigDb.UnitOfWork\CMS.ConfigDb.UnitOfWork.csproj" />
+    <ProjectReference Include="..\CMS.Framework.AOP\CMS.Framework.AOP.csproj" />
+    <Reference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Project.AspNetCore\CMS.Project.AspNetCore.csproj" />
+    <ProjectReference Include="..\CMS.Project.Store.SQLite\CMS.Project.Store.SQLite.csproj" />
+    <ProjectReference Include="..\CMS.Unit.View.Repository\CMS.Unit.View.Repository.csproj" />
+    <ProjectReference Include="..\CMS.Unit.View\CMS.Unit.View.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Repository\CMS.Unit.Variable.Repository.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable\CMS.Unit.Variable.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Data.Repository\CMS.Unit.Data.Repository.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Data\CMS.Unit.Data.csproj" />
+    <ProjectReference Include="..\CMS.Unit.MultipleLanguage.Repository\CMS.Unit.MultipleLanguage.Repository.csproj" />
+    <ProjectReference Include="..\CMS.Unit.MultipleLanguage\CMS.Unit.MultipleLanguage.csproj" />
+    <ProjectReference Include="..\CMS.EventBus\CMS.EventBus.csproj" />
+    <ProjectReference Include="..\CMS.EventBus.InMemory\CMS.EventBus.InMemory.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Base\CMS.Unit.Base.csproj" />
+    <ProjectReference Include="..\CMS.Extensions.Data\CMS.Extensions.Data.csproj" />
+    <ProjectReference Include="..\CMS.Extensions.Variable\CMS.Extensions.Variable.csproj" />
+    <ProjectReference Include="..\CMS.Framework.DataPipline\CMS.Framework.DataPipline.csproj" />
+    <ProjectReference Include="..\CMS.Units.UserBehaviorAnalysis\CMS.Units.UserBehaviorAnalysis.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Data.Abstractions\CMS.Unit.Data.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue\CMS.Unit.RuntimeValue.csproj" />
+    <ProjectReference Include="..\CMS.DBDynamicAccess.Abstractions\CMS.DBDynamicAccess.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.DBDynamicAccess\CMS.DBDynamicAccess.csproj" />
+    <Reference Include="OpenTelemetry.Exporter.Prometheus.AspNetCore">
+      <HintPath>..\..\CMS Editor 25H2\host\OpenTelemetry.Exporter.Prometheus.AspNetCore.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\SYC.Threading\SYC.Threading.csproj" />
+    <Reference Include="Swashbuckle.AspNetCore.Swagger">
+      <HintPath>..\..\CMS Editor 25H2\host\Swashbuckle.AspNetCore.Swagger.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.Authorization.AspNetCore\CMS.Framework.Authorization.AspNetCore.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Repository\CMS.Framework.Repository.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Base.Core\CMS.Unit.Base.Core.csproj" />
+    <Reference Include="EFCore.NamingConventions">
+      <HintPath>..\..\CMS Editor 25H2\host\EFCore.NamingConventions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.Relational">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.Relational.dll</HintPath>
+    </Reference>
+    <Reference Include="RedLockNet.SERedis">
+      <HintPath>..\..\CMS Editor 25H2\host\RedLockNet.SERedis.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog.Extensions.Logging">
+      <HintPath>..\..\CMS Editor 25H2\host\NLog.Extensions.Logging.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework\CMS.Framework.csproj" />
+    <Reference Include="Ao.Cache.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Cache.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="SecurityLogin.Mode.RSA">
+      <HintPath>..\..\CMS Editor 25H2\host\SecurityLogin.Mode.RSA.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

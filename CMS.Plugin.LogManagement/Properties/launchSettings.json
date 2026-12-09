@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "CMS.Plugin.LogManagement": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:62898;http://localhost:62982"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui:UiPage x:Class="CMS.Supervisor.Views.Pages.AboutPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:CMS.Supervisor.Views.Pages" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:lang="https://github.com/Cricle/Ao.Lang" xmlns:me="clr-namespace:CMS.Supervisor" Page.Title="AboutPage" Page.Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+  <ScrollViewer me:TouchHelper.TouchEnable="True">
+    <VirtualizingStackPanel Margin="30,0,30,18" IsVirtualizing="True" VirtualizationMode="Recycling">
+      <controls:CardAction xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" IsChevronVisible="False" Control.Padding="0,16">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Image Source="/Resources/Images/logo_large.png" Height="62" Width="62" Stretch="Fill" Margin="30,0" RenderOptions.BitmapScalingMode="HighQuality" />
+          <StackPanel Orientation="Vertical" Grid.Column="1">
+            <TextBlock Text="CMS" FontWeight="Bold" />
+            <TextBlock Margin="0,10" Text="{Binding ViewModel.VersionTips}" />
+            <StackPanel Orientation="Horizontal" IsEnabled="true">
+              <Button Command="{Binding ViewModel.UpdateVersionCommand}" IsEnabled="{Binding ViewModel.IsUpdateEnable}">
+                <ContentControl.Content>
+                  <wpf:Lang xmlns:wpf="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="About:UpdateVersion" />
+                </ContentControl.Content>
+              </Button>
+              <Button Margin="10,0,0,0" IsEnabled="True" Command="{Binding ViewModel.OfflineUpdateCommand}">
+                <ContentControl.Content>
+                  <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="About:OfflineUpdate" />
+                </ContentControl.Content>
+              </Button>
+              <Button Margin="10,0,0,0" Command="{Binding ViewModel.ShowUpdateNoteCommand}" IsEnabled="{Binding ViewModel.IsUpdateEnable}">
+                <ContentControl.Content>
+                  <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="About:VersionNote" />
+                </ContentControl.Content>
+              </Button>
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </controls:CardAction>
+      <controls:CardExpander Expander.IsExpanded="True" Margin="0,8,0,0" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+        <HeaderedContentControl.Header>
+          <Lang Key="About:Version" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+        </HeaderedContentControl.Header>
+        <StackPanel Orientation="Vertical" Margin="0,0,0,0">
+          <TextBlock FontSize="16" Text="{Binding ViewModel.AppVersion, Mode=OneWay}" />
+          <Grid Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="80" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Backend" FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,8" />
+            <TextBlock Grid.Row="0" Grid.Column="1" FontSize="13" Margin="0,0,0,8" Text="{Binding ViewModel.BuildInfoVersion, Mode=OneWay}" />
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Frontend" FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,8" />
+            <TextBlock Grid.Row="1" Grid.Column="1" FontSize="13" Margin="0,0,0,8" Text="{Binding ViewModel.BuildInfoVersionFrontEnd, Mode=OneWay}" />
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="SIOT" FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,8" />
+            <TextBlock Grid.Row="2" Grid.Column="1" FontSize="13" Margin="0,0,0,8" Text="{Binding ViewModel.SiotVersion, Mode=OneWay}" />
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Build Date" FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <TextBlock Grid.Row="3" Grid.Column="1" FontSize="13" Text="{Binding ViewModel.BuildDate, Mode=OneWay}" />
+          </Grid>
+        </StackPanel>
+      </controls:CardExpander>
+    </VirtualizingStackPanel>
+  </ScrollViewer>
+</ui:UiPage>

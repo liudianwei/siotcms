@@ -1,0 +1,31 @@
+{
+  "name": "cms2",
+  "version": "2.37.3",
+  "description": "cms2",
+  "main": "main.js",
+  "author": "SYC",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron . --js-flags=\"--expose_gc\"",
+    "build:zip": "node scripts/build.js",
+    "build": "electron-packager . --icon=./images/editing.ico --overwrite --out=dist --ignore=\"(dist|.*?\\.local\\..*)\""
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "compressing": "^1.10.0",
+    "electron": "^39.2.2",
+    "portfinder": "^1.0.28"
+  },
+  "dependencies": {
+    "@larksuiteoapi/node-sdk": "^1.26.0",
+    "child_process": "^1.0.2",
+    "electron-log": "^5.0.0-beta.16",
+    "execa": "^5.1.1",
+    "express": "^4.17.3",
+    "os": "^0.1.2",
+    "os-utils": "^0.0.14",
+    "portfinder": "^1.0.28",
+    "request": "^2.88.2",
+    "shelljs": "^0.8.5"
+  }
+}

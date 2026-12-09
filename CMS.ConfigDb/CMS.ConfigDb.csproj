@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CMS.ConfigDb</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="Microsoft.EntityFrameworkCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Connection.Models\CMS.Unit.Connection.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.DeviceStats.Models\CMS.Unit.DeviceStats.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.View.Models\CMS.Unit.View.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Models\CMS.Unit.Variable.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Base.Core\CMS.Unit.Base.Core.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Data.Models\CMS.Unit.Data.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Alarm.Models\CMS.Unit.Alarm.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.MultipleLanguage.Models\CMS.Unit.MultipleLanguage.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.HistoricArchive.Models\CMS.Unit.HistoricArchive.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Scripts.Models\CMS.Unit.Scripts.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Peripheral.Models\CMS.Unit.Peripheral.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Formula.Models\CMS.Unit.Formula.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.ScheduledTask.Models\CMS.Unit.ScheduledTask.Models.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Variable\CMS.Framework.Variable.csproj" />
+    <Reference Include="Microsoft.EntityFrameworkCore.Relational">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.Relational.dll</HintPath>
+    </Reference>
+    <Reference Include="EFCore.NamingConventions">
+      <HintPath>..\..\CMS Editor 25H2\host\EFCore.NamingConventions.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\CMS Editor 25H2\host\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.Sqlite">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.Sqlite.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.Repository\CMS.Framework.Repository.csproj" />
+  </ItemGroup>
+</Project>

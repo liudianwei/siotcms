@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>CMS.Plugin.MultipleLanguage</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="Structing.Web">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.Web.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\SYC.Plugin\SYC.Plugin.csproj" />
+    <Reference Include="Structing.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.Core.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.MultipleLanguage.Models\CMS.Unit.MultipleLanguage.Models.csproj" />
+    <Reference Include="Microsoft.AspNetCore.Mvc.Versioning">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.AspNetCore.Mvc.Versioning.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.MultipleLanguage.Abstractions\CMS.Unit.MultipleLanguage.Abstractions.csproj" />
+    <Reference Include="Ao.Lang">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Lang.dll</HintPath>
+    </Reference>
+    <Reference Include="Structing">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.dll</HintPath>
+    </Reference>
+    <Reference Include="MiniExcel">
+      <HintPath>..\..\CMS Editor 25H2\host\MiniExcel.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

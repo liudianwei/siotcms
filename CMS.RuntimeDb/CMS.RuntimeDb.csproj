@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>CMS.RuntimeDb</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.RuntimeDb.Models\CMS.RuntimeDb.Models.csproj" />
+    <Reference Include="Microsoft.EntityFrameworkCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Models\CMS.Unit.RuntimeValue.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Trend.Models\CMS.Unit.Trend.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.ScheduledTask.Models\CMS.Unit.ScheduledTask.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Debugs.Models\CMS.Unit.Debugs.Models.csproj" />
+    <Reference Include="Microsoft.EntityFrameworkCore.Relational">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.Relational.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.Models\CMS.Framework.Models.csproj" />
+  </ItemGroup>
+</Project>

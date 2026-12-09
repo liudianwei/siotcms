@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CMS.Framework.Diagnostics</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="Diagnostics.Helpers">
+      <HintPath>..\..\CMS Editor 25H2\host\Diagnostics.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="Diagnostics.Traces">
+      <HintPath>..\..\CMS Editor 25H2\host\Diagnostics.Traces.dll</HintPath>
+    </Reference>
+    <Reference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol">
+      <HintPath>..\..\CMS Editor 25H2\host\OpenTelemetry.Exporter.OpenTelemetryProtocol.dll</HintPath>
+    </Reference>
+    <Reference Include="OpenTelemetry">
+      <HintPath>..\..\CMS Editor 25H2\host\OpenTelemetry.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

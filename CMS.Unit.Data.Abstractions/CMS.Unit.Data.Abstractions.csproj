@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CMS.Unit.Data.Abstractions</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="NPOI.OOXML">
+      <HintPath>..\..\CMS Editor 25H2\host\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI">
+      <HintPath>..\..\CMS Editor 25H2\host\NPOI.dll</HintPath>
+    </Reference>
+    <Reference Include="Ao.Lang">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Lang.dll</HintPath>
+    </Reference>
+    <Reference Include="Ao.Stock">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Stock.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.DataPersistence\CMS.DataPersistence.csproj" />
+    <ProjectReference Include="..\CMS.Unit.MultipleLanguage.Models\CMS.Unit.MultipleLanguage.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Base.Core\CMS.Unit.Base.Core.csproj" />
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\CMS Editor 25H2\host\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="DatabaseSchemaReader">
+      <HintPath>..\..\CMS Editor 25H2\host\DatabaseSchemaReader.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Data.Models\CMS.Unit.Data.Models.csproj" />
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\SYC.FastBIRe\SYC.FastBIRe.csproj" />
+    <ProjectReference Include="..\CMS.Project\CMS.Project.csproj" />
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.DataPipline\CMS.Framework.DataPipline.csproj" />
+    <Reference Include="SqlKata">
+      <HintPath>..\..\CMS Editor 25H2\host\SqlKata.dll</HintPath>
+    </Reference>
+    <Reference Include="SqlKata.Execution">
+      <HintPath>..\..\CMS Editor 25H2\host\SqlKata.Execution.dll</HintPath>
+    </Reference>
+    <Reference Include="MiniExcel">
+      <HintPath>..\..\CMS Editor 25H2\host\MiniExcel.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="NPOI.OpenXmlFormats">
+      <HintPath>..\..\CMS Editor 25H2\host\NPOI.OpenXmlFormats.dll</HintPath>
+    </Reference>
+    <Reference Include="SixLabors.ImageSharp">
+      <HintPath>..\..\CMS Editor 25H2\host\SixLabors.ImageSharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

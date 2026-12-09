@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CMS.Unit.MultipleLanguage</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\CMS.Unit.MultipleLanguage.Abstractions\CMS.Unit.MultipleLanguage.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.MultipleLanguage.Repository.Abstractions\CMS.Unit.MultipleLanguage.Repository.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.MultipleLanguage.Models\CMS.Unit.MultipleLanguage.Models.csproj" />
+    <Reference Include="Ao.Lang">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Lang.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Project\CMS.Project.csproj" />
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Environment\CMS.Environment.csproj" />
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.Repository\CMS.Framework.Repository.csproj" />
+    <ProjectReference Include="..\CMS.Framework\CMS.Framework.csproj" />
+  </ItemGroup>
+</Project>

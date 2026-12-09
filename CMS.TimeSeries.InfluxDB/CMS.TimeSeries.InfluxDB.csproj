@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CMS.TimeSeries.InfluxDB</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="InfluxDB.Client.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\InfluxDB.Client.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NodaTime">
+      <HintPath>..\..\CMS Editor 25H2\host\NodaTime.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.TimeSeries\CMS.TimeSeries.csproj" />
+    <Reference Include="InfluxDB.Client">
+      <HintPath>..\..\CMS Editor 25H2\host\InfluxDB.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

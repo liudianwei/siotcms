@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>CMS.Plugin.Interaction</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="Structing.Web">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.Web.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\SYC.Plugin\SYC.Plugin.csproj" />
+    <Reference Include="Structing.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="sherpa-ncnn">
+      <HintPath>..\..\CMS Editor 25H2\host\sherpa-ncnn.dll</HintPath>
+    </Reference>
+    <Reference Include="Whisper.net">
+      <HintPath>..\..\CMS Editor 25H2\host\Whisper.net.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ClientModel">
+      <HintPath>..\..\CMS Editor 25H2\host\System.ClientModel.dll</HintPath>
+    </Reference>
+    <Reference Include="OpenAI">
+      <HintPath>..\..\CMS Editor 25H2\host\OpenAI.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory.Data">
+      <HintPath>..\..\CMS Editor 25H2\host\System.Memory.Data.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.View.Models\CMS.Unit.View.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.View.Abstractions\CMS.Unit.View.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Abstractions\CMS.Unit.Variable.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Models\CMS.Unit.Variable.Models.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Variable\CMS.Framework.Variable.csproj" />
+    <Reference Include="Microsoft.AspNetCore.Mvc.Versioning">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.AspNetCore.Mvc.Versioning.dll</HintPath>
+    </Reference>
+    <Reference Include="Structing.AspNetCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.AspNetCore.dll</HintPath>
+    </Reference>
+    <Reference Include="Structing">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.Models\CMS.Framework.Models.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

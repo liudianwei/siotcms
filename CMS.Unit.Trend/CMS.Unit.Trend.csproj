@@ -1,0 +1,78 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CMS.Unit.Trend</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="AutoMapper">
+      <HintPath>..\..\CMS Editor 25H2\host\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="Autofac">
+      <HintPath>..\..\CMS Editor 25H2\host\Autofac.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Project\CMS.Project.csproj" />
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Trend.Abstractions\CMS.Unit.Trend.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Trend.Models\CMS.Unit.Trend.Models.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Repository\CMS.Framework.Repository.csproj" />
+    <Reference Include="Ao.Lang">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Lang.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework\CMS.Framework.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Trend.Repository.Abstractions\CMS.Unit.Trend.Repository.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.DataPersistence\CMS.DataPersistence.csproj" />
+    <Reference Include="SqlKata">
+      <HintPath>..\..\CMS Editor 25H2\host\SqlKata.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.VariableTimingData\CMS.Unit.VariableTimingData.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Data\CMS.Unit.Data.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Data.Abstractions\CMS.Unit.Data.Abstractions.csproj" />
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.HistoricArchive.Abstractions\CMS.Unit.HistoricArchive.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Abstractions\CMS.Unit.Variable.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Variable\CMS.Framework.Variable.csproj" />
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\CMS Editor 25H2\host\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.DataPersistence.SQL.Sqlkata\CMS.DataPersistence.SQL.Sqlkata.csproj" />
+    <Reference Include="DatabaseSchemaReader">
+      <HintPath>..\..\CMS Editor 25H2\host\DatabaseSchemaReader.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.HistoricArchive.Models\CMS.Unit.HistoricArchive.Models.csproj" />
+    <ProjectReference Include="..\CMS.Framework.DataPipline\CMS.Framework.DataPipline.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Abstractions\CMS.Unit.RuntimeValue.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Data.Models\CMS.Unit.Data.Models.csproj" />
+    <ProjectReference Include="..\SYC.FastBIRe\SYC.FastBIRe.csproj" />
+    <Reference Include="Ao.Stock">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Stock.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Models\CMS.Unit.RuntimeValue.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Repository.Abstractions\CMS.Unit.Variable.Repository.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Models\CMS.Unit.Variable.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Trend.Repository\CMS.Unit.Trend.Repository.csproj" />
+    <ProjectReference Include="..\CMS.Framework.AOP\CMS.Framework.AOP.csproj" />
+    <Reference Include="Autofac.Extras.DynamicProxy">
+      <HintPath>..\..\CMS Editor 25H2\host\Autofac.Extras.DynamicProxy.dll</HintPath>
+    </Reference>
+    <Reference Include="Castle.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\Castle.Core.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.RuntimeDb\CMS.RuntimeDb.csproj" />
+    <Reference Include="AutoMapper.Extensions.Microsoft.DependencyInjection">
+      <HintPath>..\..\CMS Editor 25H2\host\AutoMapper.Extensions.Microsoft.DependencyInjection.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.TimeSeries\CMS.TimeSeries.csproj" />
+  </ItemGroup>
+</Project>

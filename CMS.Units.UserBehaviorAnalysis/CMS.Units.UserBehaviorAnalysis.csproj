@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>CMS.Units.UserBehaviorAnalysis</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\CMS.Project\CMS.Project.csproj" />
+    <ProjectReference Include="..\CMS.Environment\CMS.Environment.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Authorization\CMS.Framework.Authorization.csproj" />
+    <ProjectReference Include="..\CMS.Units.UserBehaviorAnalysis.Abstractions\CMS.Units.UserBehaviorAnalysis.Abstractions.csproj" />
+    <ProjectReference Include="..\SYC.Threading\SYC.Threading.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Data.Repository.Abstractions\CMS.Unit.Data.Repository.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Alarm.Abstractions\CMS.Unit.Alarm.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.View.Repository.Abstractions\CMS.Unit.View.Repository.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.View.Models\CMS.Unit.View.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Repository.Abstractions\CMS.Unit.Variable.Repository.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.MultipleLanguage.Repository.Abstractions\CMS.Unit.MultipleLanguage.Repository.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Framework.DataPipline\CMS.Framework.DataPipline.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Repository\CMS.Framework.Repository.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Alarm.Models\CMS.Unit.Alarm.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Models\CMS.Unit.Variable.Models.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Variable\CMS.Framework.Variable.csproj" />
+    <ProjectReference Include="..\CMS.Unit.MultipleLanguage.Models\CMS.Unit.MultipleLanguage.Models.csproj" />
+  </ItemGroup>
+</Project>

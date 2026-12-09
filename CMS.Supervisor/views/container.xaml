@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui:UiWindow x:Class="CMS.Supervisor.Views.Container" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:CMS.Supervisor.Views" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:pages="clr-namespace:CMS.Supervisor.Views.Pages" xmlns:controls="clr-namespace:CMS.Supervisor.Views.Controls" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:lang="https://github.com/Cricle/Ao.Lang" xmlns:converters="clr-namespace:CMS.Supervisor.Views.Converters" Width="1000" Height="600" Window.ResizeMode="NoResize" xmlns:controls1="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" controls1:UiWindow.ExtendsContentIntoTitleBar="True" controls1:UiWindow.WindowBackdropType="Mica" controls1:UiWindow.WindowCornerPreference="Round" Window.WindowStartupLocation="CenterScreen" UIElement.Visibility="Collapsed">
+  <Window.Title>
+    <wpf:Lang xmlns:wpf="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="App:Title" />
+  </Window.Title>
+  <Control.Background>
+    <markup:ThemeResourceExtension xmlns:markup="clr-namespace:Wpf.Ui.Markup;assembly=Wpf.Ui" ResourceKey="ApplicationBackgroundBrush" />
+  </Control.Background>
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <converters:VisibilityReverseConverter x:Key="VisibilityReverseConverter" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <Grid Name="RootMainGrid" Row="1" Margin="0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <controls1:NavigationStore Name="RootNavigation" Grid.Column="0" Margin="6,0,6,0" p14:NavigationBase.Footer="{Binding ViewModel.NavigationFooter, Mode=TwoWay}" p14:NavigationBase.Frame="{Binding ElementName=RootFrame, Mode=OneWay}" p14:NavigationBase.Items="{Binding ViewModel.NavigationItems, Mode=TwoWay}" xmlns:p14="clr-namespace:Wpf.Ui.Controls.Navigation;assembly=Wpf.Ui">
+        <!--Unknown connection ID: 3-->
+      </controls1:NavigationStore>
+      <Border Grid.Column="1" Background="{DynamicResource ControlFillColorDefaultBrush}" CornerRadius="8,0,0,0">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <Frame Name="RootFrame" Grid.Row="1">
+            <!--Unknown connection ID: 4-->
+          </Frame>
+          <controls:LangBreadcrumb x:Name="RootTitle" Grid.Row="0" Margin="30,20" HorizontalAlignment="Left" VerticalAlignment="Top" Control.FontSize="20" Style="{StaticResource {x:Type controls1:Breadcrumb}}" controls1:Breadcrumb.Navigation="{Binding ElementName=RootNavigation, Mode=OneWay}">
+            <!--Unknown connection ID: 5-->
+          </controls:LangBreadcrumb>
+        </Grid>
+      </Border>
+      <!--Unknown connection ID: 2-->
+    </Grid>
+    <Grid Name="RootWelcomeGrid" Row="1" Visibility="Hidden">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Grid Column="0">
+        <Image MaxWidth="180" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/Resources/Images/logo_large.png" />
+      </Grid>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center">
+        <controls1:ProgressRing IsIndeterminate="{Binding ViewModel.HasProgress, Converter={StaticResource BooleanReverseConverter}}" Progress="{Binding ViewModel.InitProgress}" />
+        <TextBlock Margin="0,12,0,0" FontSize="16" FontWeight="Medium" TextAlignment="Center" TextWrapping="Wrap" Text="{Binding ViewModel.InitTips}" />
+        <controls1:Button Appearance="Info" Control.Padding="20 5" Margin="10" HorizontalAlignment="Center" ButtonBase.Command="{Binding ViewModel.SkipCommand}" UIElement.Visibility="{Binding ViewModel.ShowCancel, Converter={StaticResource BooleanToVisibilityConverter}}">
+          <ContentControl.Content>
+            <Lang Key="App:PreparingCancel" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+          </ContentControl.Content>
+        </controls1:Button>
+      </StackPanel>
+      <!--Unknown connection ID: 6-->
+    </Grid>
+    <controls:GuideControl x:Name="guideControl" Grid.Row="1" Visibility="Hidden">
+      <!--Unknown connection ID: 7-->
+    </controls:GuideControl>
+    <controls1:Dialog Name="RootDialog" Grid.Row="0" Grid.RowSpan="2">
+      <controls1:Dialog.Title>
+        <Lang Key="App:Title" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+      </controls1:Dialog.Title>
+      <!--Unknown connection ID: 8-->
+    </controls1:Dialog>
+    <controls1:TitleBar Control.FontSize="15" Grid.Row="0" Icon="pack://application:,,,/Resources/Images/logo_large.png" ForceShutdown="False" MinimizeToTray="False" ShowHelp="False" ShowMaximize="True" ShowMinimize="True" UseSnapLayout="True" UIElement.Visibility="{Binding Path=Visibility, ElementName=guideControl, Converter={StaticResource VisibilityReverseConverter}}">
+      <controls1:TitleBar.Title>
+        <Lang Key="App:Title" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+      </controls1:TitleBar.Title>
+      <controls1:TitleBar.Tray>
+        <controls1:NotifyIcon FocusOnLeftClick="True" Icon="pack://application:,,,/Resources/App.ico" MenuOnRightClick="True">
+          <controls1:NotifyIcon.TooltipText>
+            <Lang Key="App:Title" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+          </controls1:NotifyIcon.TooltipText>
+          <FrameworkElement.ContextMenu>
+            <ContextMenu ItemsSource="{Binding ViewModel.TrayMenuItems}" />
+          </FrameworkElement.ContextMenu>
+          <!--Unknown connection ID: 9-->
+        </controls1:NotifyIcon>
+      </controls1:TitleBar.Tray>
+    </controls1:TitleBar>
+    <controls1:TitleBar Control.FontSize="15" Grid.Row="0" ForceShutdown="False" MinimizeToTray="False" ShowHelp="False" ShowMaximize="True" ShowMinimize="True" UseSnapLayout="False" UIElement.Visibility="{Binding Path=Visibility, ElementName=guideControl}" />
+    <Border Background="#00FFFFFF" BorderThickness="2" BorderBrush="{DynamicResource SystemAccentColorSecondaryBrush}" CornerRadius="10" Padding="5" Margin="150 0 0 0" HorizontalAlignment="Left" VerticalAlignment="Center" Visibility="{Binding ViewModel.EnableTrialTips, Converter={StaticResource BooleanToVisibilityConverter}}">
+      <FrameworkElement.ToolTip>
+        <Lang Key="App:ExperienceEnvironmentToolTip" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+      </FrameworkElement.ToolTip>
+      <TextBlock Foreground="{DynamicResource SystemAccentColorSecondaryBrush}" FontSize="12">
+        <TextBlock.Text>
+          <Lang Key="App:ExperienceEnvironment" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+        </TextBlock.Text>
+      </TextBlock>
+    </Border>
+    <controls1:Snackbar Name="RootSnackbar" Grid.Row="1" Grid.RowSpan="2" MaxWidth="600" Appearance="Secondary" CloseButtonEnabled="True" Timeout="5000">
+      <controls1:Snackbar.Title>
+        <Lang Key="App:Title" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+      </controls1:Snackbar.Title>
+      <!--Unknown connection ID: 10-->
+    </controls1:Snackbar>
+  </Grid>
+  <!--Unknown connection ID: 1-->
+</ui:UiWindow>

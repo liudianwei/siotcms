@@ -1,0 +1,7 @@
+require('./scripts/alert.js')
+require('./scripts/watchDog.js')
+require('./scripts/log/index.js')
+require('./scripts/fix.js')
+require('./scripts/menu.js')
+require('./scripts/ipc.js')
+require('./scripts/lifecycle.js')

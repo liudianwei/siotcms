@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>CMS.Data.Stressing</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\CMS.Project\CMS.Project.csproj" />
+    <ProjectReference Include="..\CMS.DataPersistence\CMS.DataPersistence.csproj" />
+    <Reference Include="Microsoft.Data.Sqlite">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Data.Sqlite.dll</HintPath>
+    </Reference>
+    <Reference Include="DatabaseSchemaReader">
+      <HintPath>..\..\CMS Editor 25H2\host\DatabaseSchemaReader.dll</HintPath>
+    </Reference>
+    <Reference Include="Ao.Stock">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Stock.dll</HintPath>
+    </Reference>
+    <Reference Include="MySqlConnector">
+      <HintPath>..\..\CMS Editor 25H2\host\MySqlConnector.dll</HintPath>
+    </Reference>
+    <Reference Include="MySqlBackupNet.MySqlConnector">
+      <HintPath>..\..\CMS Editor 25H2\host\MySqlBackupNet.MySqlConnector.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.VariableTimingData\CMS.Unit.VariableTimingData.csproj" />
+    <Reference Include="InfluxDB.Client">
+      <HintPath>..\..\CMS Editor 25H2\host\InfluxDB.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\CMS Editor 25H2\host\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Diagnostics.Generator.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\Diagnostics.Generator.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Dapper">
+      <HintPath>..\..\CMS Editor 25H2\host\Dapper.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="InfluxDB.Client.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\InfluxDB.Client.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

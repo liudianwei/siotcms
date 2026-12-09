@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+import "google/protobuf/wrappers.proto";
+
+package Syc.ScriptExecuter.Service;
+
+message ExecutingRequest {
+  string id = 1;
+  string namespace = 2;
+  string method = 3;
+  google.protobuf.StringValue args = 9;
+}
+
+message ExecutingReponse {
+  string id = 1;
+  string namespace = 2;
+  string method = 3;
+  bool isNotFound = 4;
+  google.protobuf.StringValue result = 9;
+}
+
+service Executing {
+  rpc Execute (ExecutingRequest) returns (ExecutingReponse);
+}

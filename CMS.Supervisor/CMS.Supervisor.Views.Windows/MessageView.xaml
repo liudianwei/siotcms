@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="CMS.Supervisor.Views.Windows.MessageView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:CMS.Supervisor.Views.Windows" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:dlang="clr-namespace:CMS.Supervisor" xmlns:lang="https://github.com/Cricle/Ao.Lang" Foreground="{DynamicResource TextFillColorPrimaryBrush}" AllowsTransparency="True" WindowStyle="None" Height="200" Width="442" MinHeight="0" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" BorderThickness="0" Background="{x:Null}">
+  <Window.Title>
+    <wpf:Lang xmlns:wpf="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="App:Ok" />
+  </Window.Title>
+  <Border Background="#2E2E2E" CornerRadius="6" BorderThickness="0">
+    <Grid>
+      <TextBlock Name="Tbx" HorizontalAlignment="Center" VerticalAlignment="Center" Text="123" TextWrapping="Wrap" MaxWidth="400" />
+      <controls:Button Control.Background="#F44336" PressedBackground="#F44336" Width="181" Control.Foreground="#FFFFFFFF" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,15" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" Click="Ok">
+        <ContentControl.Content>
+          <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="App:Ok" />
+        </ContentControl.Content>
+      </controls:Button>
+    </Grid>
+  </Border>
+</Window>

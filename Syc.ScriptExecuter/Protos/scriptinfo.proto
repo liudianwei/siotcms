@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package Syc.ScriptExecuter.Service;
+
+message EmptyRequest {
+}
+
+message EmptyResponse {
+}
+
+message JsonResponse {
+  string Json = 1;
+  bool Succeed = 2;
+}
+
+message GetInfoRequest {
+  string TraceId = 1;
+}
+
+message StartRequest {
+  string TraceId = 1;
+  bool Wait = 2;
+}
+
+message CreateRequest {
+  string Script = 1;
+  bool Wait = 2;
+  bool Run = 3;
+  repeated string PackageSource = 4;
+  repeated string Arguments = 5;
+  string ScriptId = 6;
+}
+
+message LogRequest {
+  string TraceId = 1;
+}
+
+service ScriptInfo {
+  rpc GetList (EmptyRequest) returns (JsonResponse);
+  rpc GetHistory (EmptyRequest) returns (JsonResponse);
+  rpc GetInfo (GetInfoRequest) returns (JsonResponse);
+  rpc Start (StartRequest) returns (JsonResponse);
+  rpc Create (CreateRequest) returns (JsonResponse);
+  rpc Log (LogRequest) returns (JsonResponse);
+}

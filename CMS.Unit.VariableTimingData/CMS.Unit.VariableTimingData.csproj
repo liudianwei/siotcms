@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CMS.Unit.VariableTimingData</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="InfluxDB.Client">
+      <HintPath>..\..\CMS Editor 25H2\host\InfluxDB.Client.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.TimeSeries\CMS.TimeSeries.csproj" />
+    <ProjectReference Include="..\CMS.TimeSeries.InfluxDB\CMS.TimeSeries.InfluxDB.csproj" />
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Project\CMS.Project.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="InfluxDB.Client.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\InfluxDB.Client.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

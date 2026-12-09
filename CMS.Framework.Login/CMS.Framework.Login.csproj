@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CMS.Framework.Login</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="SecurityLogin.Mode.RSA">
+      <HintPath>..\..\CMS Editor 25H2\host\SecurityLogin.Mode.RSA.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Identity.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Ao.Cache.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Cache.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="SecurityLogin">
+      <HintPath>..\..\CMS Editor 25H2\host\SecurityLogin.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

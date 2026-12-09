@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>CMS.Unit.Alarm.Repository</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\CMS.Framework.Repository.EF\CMS.Framework.Repository.EF.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Alarm.Models\CMS.Unit.Alarm.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Alarm.Abstractions\CMS.Unit.Alarm.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Repository\CMS.Framework.Repository.csproj" />
+    <Reference Include="Microsoft.EntityFrameworkCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.DataPipline\CMS.Framework.DataPipline.csproj" />
+    <ProjectReference Include="..\CMS.DataPersistence\CMS.DataPersistence.csproj" />
+    <ProjectReference Include="..\CMS.Project\CMS.Project.csproj" />
+    <Reference Include="SqlKata.Execution">
+      <HintPath>..\..\CMS Editor 25H2\host\SqlKata.Execution.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\SYC.Threading\SYC.Threading.csproj" />
+    <Reference Include="SqlKata">
+      <HintPath>..\..\CMS Editor 25H2\host\SqlKata.dll</HintPath>
+    </Reference>
+    <Reference Include="Ao.Stock">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Stock.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

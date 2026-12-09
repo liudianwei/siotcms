@@ -1,0 +1,109 @@
+{
+  "PROD": true,
+  "BETA": false,
+  "DEV": false,
+
+  "consoleDebugEnabled": false,
+  "consoleLogEnabled": true,
+  "consoleInfoEnabled": true,
+  "consoleWarnEnabled": true,
+  "consoleErrorEnabled": true,
+  "consoleAutoClearMaxCount": 2000,
+
+  "logKeyboardMouseEnabled": true,
+  "logRequestEnabled": false,
+  "logObjectCountInfoInterval": 300000,
+  "logUseIndexedDBEnabled": false,
+  "logIndexedDBMaxCount": 100000,
+  "eventlogIndexedDBCacheDay": 3,
+
+  "watchDogStartDelay": 300000,
+  "watchDogInterval": 10000,
+  "watchDogReloadMaxUsedJSHeapSizeIncrement": 2500,
+  "watchDogLogUsedJSHeapSize": true,
+
+  "perfExpression": false,
+  "perfOnBlockMountedNextFrame": false,
+  "perfPageJumpThrottle": 500,
+
+  "scanCodeDebugEnabled": false,
+  "scanCodeFirstKeyDelay": 500,
+  "scanCodeMiddleKeyDelay": 60,
+  "scanCodeLastKeyDelay": 100,
+  "scanCodeInputMinLength": 9,
+
+  "socketCallRetryCount": 10,
+  "socketCallRetryInterval": 1000,
+  "socketToastEnabled": false,
+
+  "headerVersionShow": true,
+  "handbookHidden": false,
+
+  "sendVariablesKeepAliveInterval": 5000,
+  "sendVariablesKeepAliveAwait": true,
+
+  "widgetSheetLimitCellCount": 1500,
+  "blockMacroTaskMaxDuration": 10000,
+  "arrayAndStructEnabled": false,
+  "HMI": false,
+  "preventEnterSpaceTriggerClick": true,
+  "STT": false,
+
+  "AI_PERSONAL_URL": "https://personal.shengyc.com",
+  "AI_BASE": "https://api.shengyc.com",
+  "AI_CHAT_URL": "",
+  "AI_TOKEN": "",
+  "AI_MODEL": "",
+  "AI_MAX_TOKENS": 24000,
+  "AI_PROGRESS_CODE_DISABLED": false,
+  "AI_MAX_PREFILL_TIMES": 0,
+  "AIpreviewDialogVisible": false,
+  "AIpreviewCurrentPageId": "",
+  "AIpreviewPageHasLoaded": false,
+  "isAIPreviewPageMinimized": false,
+
+  "errorToast": false,
+  "errorToastRequestError": false,
+
+  "beta": {
+    "PROD": false,
+    "BETA": true,
+    "DEV": false,
+
+    "consoleAutoClearMaxCount": 5000,
+    "perfExpression": true,
+    "perfOnBlockMountedNextFrame": true,
+    "AI_PERSONAL_URL": "https://personal-test.shengyc.com",
+    "AI_BASE": "https://llm-test.shengyc.com",
+
+    "errorToast": true,
+    "errorToastRequestError": false,
+
+    "-end-": "^^^"
+  },
+
+  "dev": {
+    "PROD": false,
+    "BETA": false,
+    "DEV": true,
+
+    "consoleDebugEnabled": true,
+    "consoleLogEnabled": true,
+    "consoleInfoEnabled": true,
+    "consoleWarnEnabled": true,
+    "consoleErrorEnabled": true,
+    "consoleAutoClearMaxCount": 10000,
+
+    "socketToastEnabled": true,
+
+    "AI_PERSONAL_URL": "https://personal-test.shengyc.com",
+    "AI_BASE": "https://llm-test.shengyc.com",
+
+    "errorToast": true,
+    "errorToastRequestError": true,
+
+    "-end-": "^^^"
+  },
+
+  "-end-": "^^^"
+}

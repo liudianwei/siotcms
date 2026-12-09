@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>CMS.Plugin.Alarm</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="Structing.Web">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.Web.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\SYC.Plugin\SYC.Plugin.csproj" />
+    <Reference Include="Structing.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.Core.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Project\CMS.Project.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Alarm.Abstractions\CMS.Unit.Alarm.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Alarm.Models\CMS.Unit.Alarm.Models.csproj" />
+    <Reference Include="Structing">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.ConfigDb\CMS.ConfigDb.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Alarm\CMS.Unit.Alarm.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Repository\CMS.Framework.Repository.csproj" />
+    <Reference Include="Microsoft.EntityFrameworkCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

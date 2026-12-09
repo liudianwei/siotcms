@@ -1,0 +1,215 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui:UiPage x:Class="CMS.Supervisor.Views.Pages.PluginPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:CMS.Supervisor.Views.Pages" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:lang="https://github.com/Cricle/Ao.Lang" Page.Title="PluginPage" Page.Foreground="{DynamicResource TextFillColorPrimaryBrush}" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+  <Grid Margin="20 0" DataContext="{Binding ViewModel}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="auto" />
+      <RowDefinition />
+    </Grid.RowDefinitions>
+    <StackPanel Orientation="Horizontal">
+      <TextBlock VerticalAlignment="Center" Margin="0,0,10,0">
+        <TextBlock.Text>
+          <wpf:Lang xmlns:wpf="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Plugin:PluginList" />
+        </TextBlock.Text>
+      </TextBlock>
+      <wui:TextBox Width="180" TextBox.Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+        <controls:TextBox.PlaceholderText>
+          <Lang Key="Plugin:SearchTip" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+        </controls:TextBox.PlaceholderText>
+      </wui:TextBox>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" IsEnabled="{Binding EnablePlugin}">
+      <controls:Button Margin="0,0,10,0" Width="64" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" Appearance="Secondary" ButtonBase.CommandParameter="1" Control.Foreground="#FEBF72" Control.BorderBrush="#FEBF72" Control.Padding="0,6" ButtonBase.Command="{Binding SwitchCommand}">
+        <ContentControl.Content>
+          <Lang Key="Plugin:Enable" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+        </ContentControl.Content>
+      </controls:Button>
+      <wui:Button Margin="0,0,10,0" Width="64" Appearance="Secondary" ButtonBase.CommandParameter="0" Control.BorderBrush="#535353" Control.Padding="0,6" ButtonBase.Command="{Binding SwitchCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+        <ContentControl.Content>
+          <Lang Key="Plugin:Disable" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+        </ContentControl.Content>
+      </wui:Button>
+      <Border Width="1" Height="20" BorderBrush="#707070" BorderThickness="1" />
+      <wui:Button Margin="10,0" Width="90" Appearance="Success" Icon="AppsAddIn24" Control.Padding="0,6" ButtonBase.Command="{Binding InstallCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+        <ContentControl.Content>
+          <Lang Key="Plugin:PluginInstall" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+        </ContentControl.Content>
+      </wui:Button>
+      <wui:Button Margin="0,0,10,0" Width="90" Appearance="Primary" Icon="AppsAddIn24" Control.Padding="0,6" ButtonBase.Command="{Binding UpgradeCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+        <ContentControl.Content>
+          <Lang Key="Plugin:PluginUpgrade" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+        </ContentControl.Content>
+      </wui:Button>
+      <wui:Button Margin="0,0,10,0" Width="90" Appearance="Danger" Icon="UninstallApp24" Control.Padding="0,6" ButtonBase.Command="{Binding UninstallCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+        <ContentControl.Content>
+          <Lang Key="Plugin:PluginUninstall" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+        </ContentControl.Content>
+      </wui:Button>
+      <wui:Button Margin="0,0,0,0" Width="90" Appearance="Secondary" Icon="FolderArrowUp28" Control.Padding="0,6" ButtonBase.Command="{Binding ExportCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+        <ContentControl.Content>
+          <Lang Key="Plugin:PluginExport" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+        </ContentControl.Content>
+      </wui:Button>
+    </StackPanel>
+    <DataGrid Name="dataGrid" Grid.Row="1" AutoGenerateColumns="False" Margin="0 10 0 5" Background="#1D1D1D" VerticalAlignment="Top" CanUserAddRows="False" FrozenColumnCount="3" ColumnHeaderHeight="44" MinRowHeight="44" ItemsSource="{Binding RegistryHotPlugInfos}">
+      <DataGrid.Columns>
+        <DataGridTemplateColumn Width="50">
+          <DataGridColumn.HeaderTemplate>
+            <DataTemplate>
+              <CheckBox Height="30" HorizontalAlignment="Center" IsChecked="{Binding DataContext.IsAllChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=DataGrid}}" />
+            </DataTemplate>
+          </DataGridColumn.HeaderTemplate>
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <CheckBox Height="30" HorizontalAlignment="Center" IsChecked="{Binding IsChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTextColumn MinWidth="50" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockLeft}" Binding="{Binding No}">
+          <DataGridColumn.Header>
+            <Lang Key="Plugin:SerialNumbers" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+          </DataGridColumn.Header>
+        </DataGridTextColumn>
+        <DataGridTemplateColumn MinWidth="100" IsReadOnly="True">
+          <DataGridColumn.HeaderTemplate>
+            <DataTemplate>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="auto" />
+                  <ColumnDefinition Width="auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center" Margin="0,0,10,0">
+                  <TextBlock.Text>
+                    <Lang Key="Plugin:Name" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </TextBlock.Text>
+                </TextBlock>
+                <Grid Column="2" HorizontalAlignment="Right" Margin="10 0 0 0">
+                  <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                  </Grid.RowDefinitions>
+                  <Button Style="{StaticResource DataGridSort_Button}" CommandParameter="HotPlugName" Command="{Binding DataContext.ColumnAscendingCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}">
+                    <Path Style="{StaticResource DataGridSort_PathStyle}" RenderTransformOrigin="0.5,0.5">
+                      <UIElement.RenderTransform>
+                        <TransformGroup>
+                          <RotateTransform Angle="-180" />
+                        </TransformGroup>
+                      </UIElement.RenderTransform>
+                    </Path>
+                  </Button>
+                  <Button Style="{StaticResource DataGridSort_Button}" CommandParameter="HotPlugName" Grid.Row="1" Command="{Binding DataContext.ColumnDescendingCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}">
+                    <Path Style="{StaticResource DataGridSort_PathStyle}" />
+                  </Button>
+                </Grid>
+              </Grid>
+            </DataTemplate>
+          </DataGridColumn.HeaderTemplate>
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <TextBlock VerticalAlignment="Center" Margin="5,0,10,0" Text="{Binding HotPlugName, UpdateSourceTrigger=PropertyChanged}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTextColumn MinWidth="100" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockLeft}" Binding="{Binding HotPlugId, UpdateSourceTrigger=PropertyChanged}">
+          <DataGridColumn.Header>
+            <Lang Key="Plugin:ID" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+          </DataGridColumn.Header>
+        </DataGridTextColumn>
+        <DataGridTemplateColumn MinWidth="80" IsReadOnly="True">
+          <DataGridColumn.HeaderTemplate>
+            <DataTemplate>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="auto" />
+                  <ColumnDefinition Width="auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center" Margin="0,0,10,0">
+                  <TextBlock.Text>
+                    <Lang Key="Plugin:Category" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </TextBlock.Text>
+                </TextBlock>
+                <Grid Column="2" HorizontalAlignment="Right" Margin="10 0 0 0">
+                  <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                  </Grid.RowDefinitions>
+                  <Button Style="{StaticResource DataGridSort_Button}" CommandParameter="Category" Command="{Binding DataContext.ColumnAscendingCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}">
+                    <Path Style="{StaticResource DataGridSort_PathStyle}" RenderTransformOrigin="0.5,0.5">
+                      <UIElement.RenderTransform>
+                        <TransformGroup>
+                          <RotateTransform Angle="-180" />
+                        </TransformGroup>
+                      </UIElement.RenderTransform>
+                    </Path>
+                  </Button>
+                  <Button Style="{StaticResource DataGridSort_Button}" CommandParameter="Category" Grid.Row="1" Command="{Binding DataContext.ColumnDescendingCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}">
+                    <Path Style="{StaticResource DataGridSort_PathStyle}" />
+                  </Button>
+                </Grid>
+              </Grid>
+            </DataTemplate>
+          </DataGridColumn.HeaderTemplate>
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <TextBlock VerticalAlignment="Center" Margin="5,0,10,0" Text="{Binding Category, UpdateSourceTrigger=PropertyChanged}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Width="100" IsReadOnly="True">
+          <DataGridColumn.HeaderTemplate>
+            <DataTemplate>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center" Margin="0,0,10,0">
+                  <TextBlock.Text>
+                    <Lang Key="Plugin:PluginVersion" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </TextBlock.Text>
+                </TextBlock>
+              </Grid>
+            </DataTemplate>
+          </DataGridColumn.HeaderTemplate>
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center" Margin="5,0,10,0" Text="{Binding Version}" />
+                <Grid Column="1" Margin="0,0,10,0">
+                  <Image Source="{Binding UpgradeImage}">
+                    <FrameworkElement.ToolTip>
+                      <StackPanel>
+                        <TextBlock TextWrapping="WrapWithOverflow">
+                          <Run Text="{Binding UpgradeInfo}" />
+                        </TextBlock>
+                      </StackPanel>
+                    </FrameworkElement.ToolTip>
+                  </Image>
+                </Grid>
+              </Grid>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTextColumn MinWidth="60" Width="auto" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockLeft}" Binding="{Binding HotPlugStatusMsg, UpdateSourceTrigger=PropertyChanged}">
+          <DataGridColumn.Header>
+            <Lang Key="Plugin:Status" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+          </DataGridColumn.Header>
+        </DataGridTextColumn>
+        <DataGridTextColumn Width="220" IsReadOnly="True" ElementStyle="{StaticResource DataGrid_TextBlockLeft}" Binding="{Binding Description, UpdateSourceTrigger=PropertyChanged}">
+          <DataGridColumn.Header>
+            <Lang Key="Plugin:Remark" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+          </DataGridColumn.Header>
+        </DataGridTextColumn>
+      </DataGrid.Columns>
+      <!--Unknown connection ID: 1-->
+    </DataGrid>
+    <Grid RowSpan="10" Margin="-20,0" Background="#594C4C4C" Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}">
+      <controls:ProgressRing xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" IsIndeterminate="True" Progress="20" />
+    </Grid>
+  </Grid>
+</ui:UiPage>

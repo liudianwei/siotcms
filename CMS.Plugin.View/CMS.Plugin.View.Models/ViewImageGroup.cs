@@ -1,0 +1,13 @@
+using System.ComponentModel.DataAnnotations;
+using CMS.Framework.Repository.Entities;
+
+namespace CMS.Plugin.View.Models;
+
+public class ViewImageGroup : TimeEntityBase
+{
+	[Key]
+	[MaxLength(256)]
+	public string Key { get; set; }
+
+	public string Name { get; set; }
+}

@@ -1,0 +1,69 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CMS.Unit.ScheduledTask</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\CMS.Project\CMS.Project.csproj" />
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.ScheduledTask.Abstractions\CMS.Unit.ScheduledTask.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.ScheduledTask.Models\CMS.Unit.ScheduledTask.Models.csproj" />
+    <ProjectReference Include="..\CMS.RuntimeDb\CMS.RuntimeDb.csproj" />
+    <Reference Include="Microsoft.EntityFrameworkCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.DataPipline\CMS.Framework.DataPipline.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Alarm.Models\CMS.Unit.Alarm.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Data\CMS.Unit.Data.csproj" />
+    <ProjectReference Include="..\CMS.ConfigDb\CMS.ConfigDb.csproj" />
+    <Reference Include="Autofac">
+      <HintPath>..\..\CMS Editor 25H2\host\Autofac.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework\CMS.Framework.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Debugs.Abstractions\CMS.Unit.Debugs.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Alarm.Abstractions\CMS.Unit.Alarm.Abstractions.csproj" />
+    <Reference Include="MediatR">
+      <HintPath>..\..\CMS Editor 25H2\host\MediatR.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Data.Repository.Abstractions\CMS.Unit.Data.Repository.Abstractions.csproj" />
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\CMS Editor 25H2\host\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Data.Models\CMS.Unit.Data.Models.csproj" />
+    <Reference Include="MediatR.Contracts">
+      <HintPath>..\..\CMS Editor 25H2\host\MediatR.Contracts.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Abstractions\CMS.Unit.RuntimeValue.Abstractions.csproj" />
+    <Reference Include="Quartz">
+      <HintPath>..\..\CMS Editor 25H2\host\Quartz.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.View.Models\CMS.Unit.View.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Data.Abstractions\CMS.Unit.Data.Abstractions.csproj" />
+    <Reference Include="Ao.Lang">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Lang.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Models\CMS.Unit.RuntimeValue.Models.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Variable\CMS.Framework.Variable.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Scripts.Abstractions\CMS.Unit.Scripts.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Scripts.Models\CMS.Unit.Scripts.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Connection.Abstractions\CMS.Unit.Connection.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Connection.Models\CMS.Unit.Connection.Models.csproj" />
+    <ProjectReference Include="..\SYC.Threading\SYC.Threading.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Peripheral.Models\CMS.Unit.Peripheral.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue\CMS.Unit.RuntimeValue.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Repository\CMS.Framework.Repository.csproj" />
+  </ItemGroup>
+</Project>

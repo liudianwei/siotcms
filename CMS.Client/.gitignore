@@ -1,0 +1,14 @@
+node_modules
+_node_modules
+cms-app
+.DS_Store
+dist
+dist-ssr
+*.local
+*.local.*
+cms-explorer
+cms-desktop
+cms2.0
+/*.zip
+h5/dist
+electron_log

@@ -1,0 +1,115 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>CMS.Plugin.RuntimeVariable</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="Google.Protobuf">
+      <HintPath>..\..\CMS Editor 25H2\host\Google.Protobuf.dll</HintPath>
+    </Reference>
+    <Reference Include="Grpc.Core.Api">
+      <HintPath>..\..\CMS Editor 25H2\host\Grpc.Core.Api.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.Versioning">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.AspNetCore.Mvc.Versioning.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\SYC.SIOT.Client\SYC.SIOT.Client.csproj" />
+    <ProjectReference Include="..\SYC.Tool.Redis.Abstractions\SYC.Tool.Redis.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Log.Models\CMS.Unit.Log.Models.csproj" />
+    <ProjectReference Include="..\CMS.RuntimeDb.Models\CMS.RuntimeDb.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Abstractions\CMS.Unit.RuntimeValue.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Models\CMS.Unit.Variable.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Models\CMS.Unit.RuntimeValue.Models.csproj" />
+    <Reference Include="InfluxDB.Client">
+      <HintPath>..\..\CMS Editor 25H2\host\InfluxDB.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Structing.Web">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.Web.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\SYC.Plugin\SYC.Plugin.csproj" />
+    <Reference Include="Structing.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.Core.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue\CMS.Unit.RuntimeValue.csproj" />
+    <Reference Include="Grpc.AspNetCore.Server">
+      <HintPath>..\..\CMS Editor 25H2\host\Grpc.AspNetCore.Server.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Variable.Abstractions\CMS.Unit.Variable.Abstractions.csproj" />
+    <ProjectReference Include="..\SYC.SIOT.Client.Http\SYC.SIOT.Client.Http.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Variable\CMS.Framework.Variable.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Base.Core\CMS.Unit.Base.Core.csproj" />
+    <Reference Include="SecurityLogin">
+      <HintPath>..\..\CMS Editor 25H2\host\SecurityLogin.dll</HintPath>
+    </Reference>
+    <Reference Include="Grpc.Net.Client">
+      <HintPath>..\..\CMS Editor 25H2\host\Grpc.Net.Client.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Project\CMS.Project.csproj" />
+    <ProjectReference Include="..\CMS.Unit.View.Repository.Abstractions\CMS.Unit.View.Repository.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.View.Models\CMS.Unit.View.Models.csproj" />
+    <Reference Include="Structing.Quartz">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.Quartz.dll</HintPath>
+    </Reference>
+    <Reference Include="Quartz">
+      <HintPath>..\..\CMS Editor 25H2\host\Quartz.dll</HintPath>
+    </Reference>
+    <Reference Include="MediatR">
+      <HintPath>..\..\CMS Editor 25H2\host\MediatR.dll</HintPath>
+    </Reference>
+    <Reference Include="MediatR.Contracts">
+      <HintPath>..\..\CMS Editor 25H2\host\MediatR.Contracts.dll</HintPath>
+    </Reference>
+    <Reference Include="Ao.Lang">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Lang.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.AspNetCore\CMS.Framework.AspNetCore.csproj" />
+    <Reference Include="NPOI">
+      <HintPath>..\..\CMS Editor 25H2\host\NPOI.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Variable.Repository.Abstractions\CMS.Unit.Variable.Repository.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Repository\CMS.Framework.Repository.csproj" />
+    <Reference Include="Structing">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.dll</HintPath>
+    </Reference>
+    <Reference Include="Structing.AspNetCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.AspNetCore.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.Expression\CMS.Framework.Expression.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Diagnostics\CMS.Framework.Diagnostics.csproj" />
+    <Reference Include="Diagnostics.Helpers">
+      <HintPath>..\..\CMS Editor 25H2\host\Diagnostics.Helpers.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.RuntimeDb\CMS.RuntimeDb.csproj" />
+    <Reference Include="Grpc.AspNetCore.Server.Reflection">
+      <HintPath>..\..\CMS Editor 25H2\host\Grpc.AspNetCore.Server.Reflection.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Variable\CMS.Unit.Variable.csproj" />
+    <Reference Include="NPOI.OOXML">
+      <HintPath>..\..\CMS Editor 25H2\host\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework\CMS.Framework.csproj" />
+    <Reference Include="Grpc.Net.Common">
+      <HintPath>..\..\CMS Editor 25H2\host\Grpc.Net.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="MiniExcel">
+      <HintPath>..\..\CMS Editor 25H2\host\MiniExcel.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="InfluxDB.Client.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\InfluxDB.Client.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NodaTime">
+      <HintPath>..\..\CMS Editor 25H2\host\NodaTime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

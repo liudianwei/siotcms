@@ -1,0 +1,96 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>CMS.Framework.AspNetCore</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="Ao.Cache.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Cache.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Structing.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.Core.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.Diagnostics\CMS.Framework.Diagnostics.csproj" />
+    <Reference Include="Ao.Lang">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Lang.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.Versioning">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.AspNetCore.Mvc.Versioning.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Mvc.Versioning.ApiExplorer">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.AspNetCore.Mvc.Versioning.ApiExplorer.dll</HintPath>
+    </Reference>
+    <Reference Include="Swashbuckle.AspNetCore.SwaggerGen">
+      <HintPath>..\..\CMS Editor 25H2\host\Swashbuckle.AspNetCore.SwaggerGen.dll</HintPath>
+    </Reference>
+    <Reference Include="StackExchange.Redis">
+      <HintPath>..\..\CMS Editor 25H2\host\StackExchange.Redis.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\SYC.Tool.Redis.Abstractions\SYC.Tool.Redis.Abstractions.csproj" />
+    <Reference Include="Quartz">
+      <HintPath>..\..\CMS Editor 25H2\host\Quartz.dll</HintPath>
+    </Reference>
+    <Reference Include="Quartz.Extensions.DependencyInjection">
+      <HintPath>..\..\CMS Editor 25H2\host\Quartz.Extensions.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Swashbuckle.AspNetCore.Swagger">
+      <HintPath>..\..\CMS Editor 25H2\host\Swashbuckle.AspNetCore.Swagger.dll</HintPath>
+    </Reference>
+    <Reference Include="Swashbuckle.AspNetCore.SwaggerUI">
+      <HintPath>..\..\CMS Editor 25H2\host\Swashbuckle.AspNetCore.SwaggerUI.dll</HintPath>
+    </Reference>
+    <Reference Include="AsyncKeyedLock">
+      <HintPath>..\..\CMS Editor 25H2\host\AsyncKeyedLock.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\SYC.Tool.Redis.Extensions\SYC.Tool.Redis.Extensions.csproj" />
+    <Reference Include="Quartz.Extensions.Hosting">
+      <HintPath>..\..\CMS Editor 25H2\host\Quartz.Extensions.Hosting.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.OpenApi">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.OpenApi.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.Models\CMS.Framework.Models.csproj" />
+    <Reference Include="Microsoft.AspNetCore.Authentication.JwtBearer">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.AspNetCore.Authentication.JwtBearer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.IdentityModel.Tokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Quartz.AspNetCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Quartz.AspNetCore.dll</HintPath>
+    </Reference>
+    <Reference Include="Ao.Cache.InMemory.Microsoft.DependencyInjection">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Cache.InMemory.Microsoft.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Ao.Cache.InRedis.Microsoft.DependencyInjection">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Cache.InRedis.Microsoft.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Ao.Cache.InRedis">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Cache.InRedis.dll</HintPath>
+    </Reference>
+    <Reference Include="Ao.Cache.Serizlier.MessagePack">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Cache.Serizlier.MessagePack.dll</HintPath>
+    </Reference>
+    <Reference Include="SecurityLogin">
+      <HintPath>..\..\CMS Editor 25H2\host\SecurityLogin.dll</HintPath>
+    </Reference>
+    <Reference Include="RedLockNet.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\RedLockNet.Abstractions.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Project\CMS.Project.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

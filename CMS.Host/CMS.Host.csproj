@@ -1,0 +1,112 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <AssemblyName>CMS.Host</AssemblyName>
+    <RootNamespace>CMS.Host</RootNamespace>
+    <HostBinDir>..\..\CMS Editor 25H2\host</HostBinDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="7.2.0" />
+    <PackageReference Include="CommandDotNet" Version="7.0.2" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="6.0.36" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Win32.SystemEvents" Version="6.0.0" />
+    <PackageReference Include="NLog.Extensions.Logging" Version="5.3.11" />
+    <PackageReference Include="Spectre.Console" Version="0.49.1" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CMS.Core\CMS.Core.csproj" />
+    <ProjectReference Include="..\CMS.Data.Stressing\CMS.Data.Stressing.csproj" />
+    <ProjectReference Include="..\CMS.DataPersistence\CMS.DataPersistence.csproj" />
+    <ProjectReference Include="..\CMS.Environment\CMS.Environment.csproj" />
+    <ProjectReference Include="..\CMS.EventBus\CMS.EventBus.csproj" />
+    <ProjectReference Include="..\CMS.EventBus.InMemory\CMS.EventBus.InMemory.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Authorization\CMS.Framework.Authorization.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Diagnostics\CMS.Framework.Diagnostics.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Diagnostics.DuckDB\CMS.Framework.Diagnostics.DuckDB.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.Alarm\CMS.Plugin.Alarm.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.AuthorityManagement\CMS.Plugin.AuthorityManagement.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.Connection\CMS.Plugin.Connection.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.Data\CMS.Plugin.Data.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.DataEvent\CMS.Plugin.DataEvent.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.DataMiningTry\CMS.Plugin.DataMiningTry.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.Debugs\CMS.Plugin.Debugs.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.DeviceStats\CMS.Plugin.DeviceStats.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.Formula\CMS.Plugin.Formula.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.HistoricArchive\CMS.Plugin.HistoricArchive.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.Interaction\CMS.Plugin.Interaction.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.LogManagement\CMS.Plugin.LogManagement.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.MultipleLanguage\CMS.Plugin.MultipleLanguage.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.Project\CMS.Plugin.Project.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.RuntimeVariable\CMS.Plugin.RuntimeVariable.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.ScheduledTask\CMS.Plugin.ScheduledTask.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.Scripts\CMS.Plugin.Scripts.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.Spc\CMS.Plugin.Spc.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.SpecialLogin\CMS.Plugin.SpecialLogin.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.Trend\CMS.Plugin.Trend.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.UserBehaviorAnalysis\CMS.Plugin.UserBehaviorAnalysis.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.Variable\CMS.Plugin.Variable.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.VariableTimingData\CMS.Plugin.VariableTimingData.csproj" />
+    <ProjectReference Include="..\CMS.Plugin.View\CMS.Plugin.View.csproj" />
+    <ProjectReference Include="..\CMS.Project\CMS.Project.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Alarm.Abstractions\CMS.Unit.Alarm.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Alarm.Models\CMS.Unit.Alarm.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue\CMS.Unit.RuntimeValue.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Abstractions\CMS.Unit.RuntimeValue.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Models\CMS.Unit.RuntimeValue.Models.csproj" />
+    <ProjectReference Include="..\SYC.Plugin\SYC.Plugin.csproj" />
+    <ProjectReference Include="..\SYC.Threading\SYC.Threading.csproj" />
+    <ProjectReference Include="..\SYC.Tool.Redis\SYC.Tool.Redis.csproj" />
+    <ProjectReference Include="..\SYC.Tool.Redis.Abstractions\SYC.Tool.Redis.Abstractions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="$(HostBinDir)\Ao.Lang.dll" />
+    <Reference Include="$(HostBinDir)\Ao.Stock.dll" />
+    <Reference Include="$(HostBinDir)\Autofac.dll" />
+    <Reference Include="$(HostBinDir)\Diagnostics.Generator.Core.dll" />
+    <Reference Include="$(HostBinDir)\McMaster.NETCore.Plugins.dll" />
+    <Reference Include="$(HostBinDir)\OpenTelemetry.dll" />
+    <Reference Include="$(HostBinDir)\OpenTelemetry.Api.dll" />
+    <Reference Include="$(HostBinDir)\OpenTelemetry.Exporter.OpenTelemetryProtocol.dll" />
+    <Reference Include="$(HostBinDir)\OpenTelemetry.Exporter.Prometheus.AspNetCore.dll" />
+    <Reference Include="$(HostBinDir)\OpenTelemetry.Extensions.Hosting.dll" />
+    <Reference Include="$(HostBinDir)\OpenTelemetry.Instrumentation.AspNetCore.dll" />
+    <Reference Include="$(HostBinDir)\OpenTelemetry.Instrumentation.EntityFrameworkCore.dll" />
+    <Reference Include="$(HostBinDir)\OpenTelemetry.Instrumentation.EventCounters.dll" />
+    <Reference Include="$(HostBinDir)\OpenTelemetry.Instrumentation.Http.dll" />
+    <Reference Include="$(HostBinDir)\OpenTelemetry.Instrumentation.Runtime.dll" />
+    <Reference Include="$(HostBinDir)\Structing.dll" />
+    <Reference Include="$(HostBinDir)\Structing.AspNetCore.dll" />
+    <Reference Include="$(HostBinDir)\Structing.Core.dll" />
+    <Reference Include="$(HostBinDir)\Structing.Web.dll" />
+    <Reference Include="$(HostBinDir)\System.Management.dll" />
+  </ItemGroup>
+
+  <ItemGroup Condition="Exists('$(HostBinDir)')">
+    <Content Include="$(HostBinDir)\appsettings.json" Link="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(HostBinDir)\appsettings.Development.json" Link="appsettings.Development.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(HostBinDir)\NLog.config" Link="NLog.config" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(HostBinDir)\DataMap.json" Link="DataMap.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(HostBinDir)\skyapm.json" Link="skyapm.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(HostBinDir)\HCNetSDKCom\**\*" Link="HCNetSDKCom\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(HostBinDir)\Langs\**\*" Link="Langs\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(HostBinDir)\Templates\**\*" Link="Templates\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(HostBinDir)\Codes\**\*" Link="Codes\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(HostBinDir)\Protocols\**\*" Link="Protocols\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(HostBinDir)\Prompts\**\*" Link="Prompts\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(HostBinDir)\CertificateStores\**\*" Link="CertificateStores\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,147 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CMS.Unit.Data</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Ao.Stock">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Stock.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Data.Abstractions\CMS.Unit.Data.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.MultipleLanguage.Abstractions\CMS.Unit.MultipleLanguage.Abstractions.csproj" />
+    <Reference Include="Ao.Lang">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Lang.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Data.Models\CMS.Unit.Data.Models.csproj" />
+    <ProjectReference Include="..\CMS.DataPersistence\CMS.DataPersistence.csproj" />
+    <ProjectReference Include="..\CMS.Unit.MultipleLanguage.Models\CMS.Unit.MultipleLanguage.Models.csproj" />
+    <Reference Include="NPOI">
+      <HintPath>..\..\CMS Editor 25H2\host\NPOI.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Project\CMS.Project.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Data.Repository.Abstractions\CMS.Unit.Data.Repository.Abstractions.csproj" />
+    <Reference Include="SqlKata">
+      <HintPath>..\..\CMS Editor 25H2\host\SqlKata.dll</HintPath>
+    </Reference>
+    <Reference Include="DatabaseSchemaReader">
+      <HintPath>..\..\CMS Editor 25H2\host\DatabaseSchemaReader.dll</HintPath>
+    </Reference>
+    <Reference Include="CsvHelper">
+      <HintPath>..\..\CMS Editor 25H2\host\CsvHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="Diagnostics.Generator.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\Diagnostics.Generator.Core.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.DataPipline\CMS.Framework.DataPipline.csproj" />
+    <ProjectReference Include="..\CMS.DataPersistence.SQL.Sqlkata\CMS.DataPersistence.SQL.Sqlkata.csproj" />
+    <Reference Include="SqlKata.Execution">
+      <HintPath>..\..\CMS Editor 25H2\host\SqlKata.Execution.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.HistoricArchive.Abstractions\CMS.Unit.HistoricArchive.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.VariableTimingData\CMS.Unit.VariableTimingData.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Repository.Abstractions\CMS.Unit.Variable.Repository.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Variable\CMS.Framework.Variable.csproj" />
+    <Reference Include="InfluxDB.Client.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\InfluxDB.Client.Core.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.HistoricArchive.Models\CMS.Unit.HistoricArchive.Models.csproj" />
+    <ProjectReference Include="..\CMS.TimeSeries\CMS.TimeSeries.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Base.Core\CMS.Unit.Base.Core.csproj" />
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\CMS Editor 25H2\host\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Abstractions\CMS.Unit.RuntimeValue.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Models\CMS.Unit.RuntimeValue.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Models\CMS.Unit.Variable.Models.csproj" />
+    <ProjectReference Include="..\SYC.Threading\SYC.Threading.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Alarm.Abstractions\CMS.Unit.Alarm.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Alarm.Models\CMS.Unit.Alarm.Models.csproj" />
+    <Reference Include="Ao.Stock.Kata">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Stock.Kata.dll</HintPath>
+    </Reference>
+    <Reference Include="Collections.Pooled">
+      <HintPath>..\..\CMS Editor 25H2\host\Collections.Pooled.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\SYC.FastBIRe\SYC.FastBIRe.csproj" />
+    <Reference Include="MediatR">
+      <HintPath>..\..\CMS Editor 25H2\host\MediatR.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Debugs.Abstractions\CMS.Unit.Debugs.Abstractions.csproj" />
+    <Reference Include="MediatR.Contracts">
+      <HintPath>..\..\CMS Editor 25H2\host\MediatR.Contracts.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Caching.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.Caching.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Structing.Quartz">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.Quartz.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Crypto">
+      <HintPath>..\..\CMS Editor 25H2\host\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="ValueBuffer">
+      <HintPath>..\..\CMS Editor 25H2\host\ValueBuffer.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.TimeSeries.InfluxDB\CMS.TimeSeries.InfluxDB.csproj" />
+    <Reference Include="InfluxDB.Client">
+      <HintPath>..\..\CMS Editor 25H2\host\InfluxDB.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="MySqlConnector">
+      <HintPath>..\..\CMS Editor 25H2\host\MySqlConnector.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.Sqlite">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Data.Sqlite.dll</HintPath>
+    </Reference>
+    <Reference Include="Npgsql">
+      <HintPath>..\..\CMS Editor 25H2\host\Npgsql.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.SqlClient">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Data.SqlClient.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog">
+      <HintPath>..\..\CMS Editor 25H2\host\NLog.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.Repository\CMS.Framework.Repository.csproj" />
+    <Reference Include="Oracle.ManagedDataAccess">
+      <HintPath>..\..\CMS Editor 25H2\host\Oracle.ManagedDataAccess.dll</HintPath>
+    </Reference>
+    <Reference Include="Dapper">
+      <HintPath>..\..\CMS Editor 25H2\host\Dapper.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Binder">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.Configuration.Binder.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Peripheral\CMS.Unit.Peripheral.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Peripheral.Models\CMS.Unit.Peripheral.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Debugs\CMS.Unit.Debugs.csproj" />
+    <Reference Include="Quartz">
+      <HintPath>..\..\CMS Editor 25H2\host\Quartz.dll</HintPath>
+    </Reference>
+    <Reference Include="DynamicExpresso.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\DynamicExpresso.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="Structing.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\Structing.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

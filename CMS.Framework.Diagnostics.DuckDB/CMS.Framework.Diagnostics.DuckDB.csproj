@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CMS.Framework.Diagnostics.DuckDB</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\CMS.Framework.Diagnostics\CMS.Framework.Diagnostics.csproj" />
+    <Reference Include="OpenTelemetry">
+      <HintPath>..\..\CMS Editor 25H2\host\OpenTelemetry.dll</HintPath>
+    </Reference>
+    <Reference Include="OpenTelemetry.Api">
+      <HintPath>..\..\CMS Editor 25H2\host\OpenTelemetry.Api.dll</HintPath>
+    </Reference>
+    <Reference Include="Diagnostics.Traces.DuckDB">
+      <HintPath>..\..\CMS Editor 25H2\host\Diagnostics.Traces.DuckDB.dll</HintPath>
+    </Reference>
+    <Reference Include="Diagnostics.Traces">
+      <HintPath>..\..\CMS Editor 25H2\host\Diagnostics.Traces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Extensions.Options.dll</HintPath>
+    </Reference>
+    <Reference Include="Diagnostics.Helpers">
+      <HintPath>..\..\CMS Editor 25H2\host\Diagnostics.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Diagnostics.Runtime">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Diagnostics.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Diagnostics.Generator.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\Diagnostics.Generator.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Text.Json">
+      <HintPath>..\..\CMS Editor 25H2\host\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.DiagnosticSource">
+      <HintPath>..\..\CMS Editor 25H2\host\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Text.Encodings.Web">
+      <HintPath>..\..\CMS Editor 25H2\host\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

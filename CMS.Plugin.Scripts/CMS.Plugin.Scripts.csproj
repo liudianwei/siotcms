@@ -1,0 +1,83 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <AssemblyName>CMS.Plugin.Scripts</AssemblyName>
+    <RootNamespace>CMS.Plugin.Scripts</RootNamespace>
+    <Version>2.37.0.0</Version>
+    <HostBinDir>..\..\CMS Editor 25H2\host</HostBinDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Protobuf Include="..\Syc.ScriptExecuter\Protos\scriptinfo.proto" Link="Protos\scriptinfo.proto" GrpcServices="Client" />
+    <Protobuf Include="..\Syc.ScriptExecuter\Protos\scripting.proto" Link="Protos\scripting.proto" GrpcServices="Client" />
+    <Protobuf Include="..\Syc.ScriptExecuter\Protos\executing.proto" Link="Protos\executing.proto" GrpcServices="Server" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.27.2" />
+    <PackageReference Include="Grpc.AspNetCore" Version="2.63.0" />
+    <PackageReference Include="Grpc.Net.Client" Version="2.63.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.64.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="MediatR" Version="10.0.1" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Features" Version="4.6.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.6.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="NuGet.Packaging" Version="6.10.1" />
+    <PackageReference Include="NuGet.Protocol" Version="6.10.1" />
+    <PackageReference Include="System.Collections.Immutable" Version="8.0.0" />
+    <PackageReference Include="System.Composition" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CMS.ConfigDb\CMS.ConfigDb.csproj" />
+    <ProjectReference Include="..\CMS.DataPersistence\CMS.DataPersistence.csproj" />
+    <ProjectReference Include="..\CMS.Environment\CMS.Environment.csproj" />
+    <ProjectReference Include="..\CMS.EventBus\CMS.EventBus.csproj" />
+    <ProjectReference Include="..\CMS.Framework.AspNetCore\CMS.Framework.AspNetCore.csproj" />
+    <ProjectReference Include="..\CMS.Framework.DataPipline\CMS.Framework.DataPipline.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Models\CMS.Framework.Models.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Repository\CMS.Framework.Repository.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Repository.EF\CMS.Framework.Repository.EF.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Variable\CMS.Framework.Variable.csproj" />
+    <ProjectReference Include="..\CMS.Project\CMS.Project.csproj" />
+    <ProjectReference Include="..\CMS.TimeSeries.InfluxDB\CMS.TimeSeries.InfluxDB.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Data.Models\CMS.Unit.Data.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Data.Repository.Abstractions\CMS.Unit.Data.Repository.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Abstractions\CMS.Unit.RuntimeValue.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Models\CMS.Unit.RuntimeValue.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Scripts\CMS.Unit.Scripts.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Scripts.Abstractions\CMS.Unit.Scripts.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Scripts.Models\CMS.Unit.Scripts.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Scripts.Repository\CMS.Unit.Scripts.Repository.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Models\CMS.Unit.Variable.Models.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Repository.Abstractions\CMS.Unit.Variable.Repository.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.VariableTimingData\CMS.Unit.VariableTimingData.csproj" />
+    <ProjectReference Include="..\SYC.FastBIRe\SYC.FastBIRe.csproj" />
+    <ProjectReference Include="..\SYC.Plugin\SYC.Plugin.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="$(HostBinDir)\Ao.Stock.dll" />
+    <Reference Include="$(HostBinDir)\DatabaseSchemaReader.dll" />
+    <Reference Include="$(HostBinDir)\InfluxDB.Client.dll" />
+    <Reference Include="$(HostBinDir)\InfluxDB.Client.Core.dll" />
+    <Reference Include="$(HostBinDir)\MediatR.Extensions.Microsoft.DependencyInjection.dll" />
+    <Reference Include="$(HostBinDir)\Microsoft.AspNetCore.Mvc.Versioning.dll" />
+    <Reference Include="$(HostBinDir)\Microsoft.AspNetCore.SignalR.Client.Core.dll" />
+    <Reference Include="$(HostBinDir)\Microsoft.EntityFrameworkCore.dll" />
+    <Reference Include="$(HostBinDir)\NodaTime.dll" />
+    <Reference Include="$(HostBinDir)\Structing.dll" />
+    <Reference Include="$(HostBinDir)\Structing.Core.dll" />
+    <Reference Include="$(HostBinDir)\Structing.Web.dll" />
+  </ItemGroup>
+
+</Project>

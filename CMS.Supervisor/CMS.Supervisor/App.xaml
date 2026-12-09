@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Application x:Class="CMS.Supervisor.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:supervisor="clr-namespace:CMS.Supervisor;assembly=CMS.Supervisor">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <markup:ThemesDictionary xmlns:markup="clr-namespace:Wpf.Ui.Markup;assembly=Wpf.Ui" Theme="Dark" />
+        <markup:ControlsDictionary xmlns:markup="clr-namespace:Wpf.Ui.Markup;assembly=Wpf.Ui" />
+        <ResourceDictionary Source="Themes/ResourcesDictionary.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

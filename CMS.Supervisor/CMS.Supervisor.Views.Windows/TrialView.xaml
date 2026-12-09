@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="CMS.Supervisor.Views.Windows.TrialView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:CMS.Supervisor.Views.Windows" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:dlang="clr-namespace:CMS.Supervisor" xmlns:lang="https://github.com/Cricle/Ao.Lang" Foreground="{DynamicResource TextFillColorPrimaryBrush}" AllowsTransparency="True" WindowStyle="None" Height="550" Width="554" MinHeight="0" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" BorderThickness="0" Background="{x:Null}">
+  <Border Background="#2E2E2E" CornerRadius="6" BorderThickness="0">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Border Background="#202020" Padding="0,10">
+        <TextBlock Foreground="#C9C9C9" TextAlignment="Center" FontWeight="Regular">
+          <TextBlock.Text>
+            <wpf:Lang xmlns:wpf="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Trial:Title" />
+          </TextBlock.Text>
+        </TextBlock>
+      </Border>
+      <StackPanel Orientation="Vertical" Grid.Row="1">
+        <Image Source="/Resources/Images/trial.png" Width="97" Margin="0,26,0,0" />
+        <TextBlock Foreground="#C9C9C9" HorizontalAlignment="Center" Margin="0,22,0,0" FontSize="20">
+          <TextBlock.Text>
+            <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Trial:Descript" />
+          </TextBlock.Text>
+        </TextBlock>
+        <Grid Margin="83,36,0,0">
+          <FrameworkElement.Resources>
+            <ResourceDictionary>
+              <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}">
+                <Setter Property="TextBlock.TextAlignment" Value="Left" />
+                <Setter Property="Foreground" Value="#DCDCDD" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="Grid.Column" Value="1" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="VerticalAlignment" Value="Bottom" />
+                <Setter Property="Margin" Value="5,0,0,0" />
+              </Style>
+              <Style x:Key="{x:Type Ellipse}" TargetType="{x:Type Ellipse}">
+                <Setter Property="Fill" Value="#80B9EE" />
+                <Setter Property="Width" Value="10" />
+                <Setter Property="Height" Value="10" />
+              </Style>
+            </ResourceDictionary>
+          </FrameworkElement.Resources>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Ellipse />
+          <TextBlock>
+            <TextBlock.Text>
+              <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Trial:Text1" />
+            </TextBlock.Text>
+          </TextBlock>
+          <Ellipse Grid.Row="1" Margin="0,27,0,5" />
+          <TextBlock Grid.Row="1">
+            <TextBlock.Text>
+              <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Trial:Text2" />
+            </TextBlock.Text>
+          </TextBlock>
+          <Ellipse Grid.Row="3" Margin="0,27,0,5" />
+          <TextBlock Grid.Row="3">
+            <TextBlock.Text>
+              <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Trial:Text4" />
+            </TextBlock.Text>
+          </TextBlock>
+          <Ellipse Grid.Row="4" Margin="0,27,0,5" />
+          <TextBlock Grid.Row="4">
+            <TextBlock.Text>
+              <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Trial:Text5" />
+            </TextBlock.Text>
+          </TextBlock>
+        </Grid>
+        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Margin="0,54,0,0">
+          <controls:Button Control.Background="#454545" PressedBackground="#454545" Width="181" Control.Foreground="#FFFFFF" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" CornerRadius="18" Click="Cancel">
+            <ContentControl.Content>
+              <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Trial:No" />
+            </ContentControl.Content>
+          </controls:Button>
+          <wui:Button Width="181" Control.Foreground="#000000" PressedBackground="#80B9EE" MouseOverBackground="#80B0EE" Control.Background="#80B9EE" Grid.Column="1" Margin="10,0,0,0" CornerRadius="18" Click="Ok" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+            <ContentControl.Content>
+              <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Trial:Yes" />
+            </ContentControl.Content>
+          </wui:Button>
+        </StackPanel>
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

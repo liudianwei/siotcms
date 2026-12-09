@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui:UiPage x:Class="CMS.Supervisor.Views.Pages.RemotePage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:CMS.Supervisor.Views.Pages" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:lang="https://github.com/Cricle/Ao.Lang" xmlns:app="clr-namespace:CMS.Supervisor" Page.Title="RemotePage" Page.Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+  <StackPanel Margin="30,0,30,18">
+    <controls:CardExpander Margin="0,8,0,0" Expander.IsExpanded="True" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+      <HeaderedContentControl.Header>
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock FontSize="15" Grid.Column="0" VerticalAlignment="Center">
+            <TextBlock.Text>
+              <wpf:Lang xmlns:wpf="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Server:Status:Intro" />
+            </TextBlock.Text>
+          </TextBlock>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <controls:Button Margin="0,0,16,0" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" Appearance="Success" Control.Padding="30,6" ButtonBase.Command="{Binding ViewModel.StartCommand}" ButtonBase.CommandParameter="{Binding ElementName=RemotePasswordBox}" UIElement.IsEnabled="{Binding ViewModel.IsServerStarted, Converter={StaticResource BooleanReverseConverter}}">
+              <ContentControl.Content>
+                <Lang Key="App:Start" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </ContentControl.Content>
+            </controls:Button>
+            <controls:Button Margin="0,0,16,0" Appearance="Danger" Control.Padding="30,6" ButtonBase.Command="{Binding ViewModel.StopCommand}" UIElement.IsEnabled="{Binding ViewModel.IsServerStarted}">
+              <ContentControl.Content>
+                <Lang Key="App:Stop" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </ContentControl.Content>
+            </controls:Button>
+            <controls:Button Margin="0,0,16,0" Appearance="Caution" Control.Padding="30,6" ButtonBase.Command="{Binding ViewModel.RestartCommand}" UIElement.IsEnabled="{Binding ViewModel.IsServerStarted}">
+              <ContentControl.Content>
+                <Lang Key="App:Restart" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </ContentControl.Content>
+            </controls:Button>
+          </StackPanel>
+        </Grid>
+      </HeaderedContentControl.Header>
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="2*" />
+          <ColumnDefinition Width="3*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="0,8,0,0" FontSize="15">
+          <TextBlock.Text>
+            <Lang Key="Server:VPN:Network" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+          </TextBlock.Text>
+        </TextBlock>
+        <ComboBox Grid.Row="0" Grid.Column="1" SelectedValuePath="Id" DisplayMemberPath="Name" ItemsSource="{Binding ViewModel.NetworkInterfaces}" IsEnabled="{Binding ViewModel.IsServerStarted, Converter={StaticResource BooleanReverseConverter}}" SelectedValue="{Binding ViewModel.RemoteStartOptions.Adapter}" />
+        <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="0,8,0,0" FontSize="15">
+          <TextBlock.Text>
+            <Lang Key="Server:VPN:Server" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+          </TextBlock.Text>
+        </TextBlock>
+        <TextBox Grid.Row="1" Grid.Column="1" Margin="0,8,0,0" IsEnabled="{Binding ViewModel.IsServerStarted, Converter={StaticResource BooleanReverseConverter}}" Text="{Binding ViewModel.RemoteStartOptions.Server, Mode=TwoWay}" />
+        <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="0,8,0,0" FontSize="15">
+          <TextBlock.Text>
+            <Lang Key="Server:VPN:SN" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+          </TextBlock.Text>
+        </TextBlock>
+        <Grid Row="2" Column="1" Margin="2,8,0,0" HorizontalAlignment="Stretch">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock VerticalAlignment="Center" FontSize="15" Text="{Binding ViewModel.Sn}" />
+          <controls:Button Margin="10,0,0,0" Grid.Column="1" Appearance="Secondary" HorizontalAlignment="Right" VerticalAlignment="Center" ButtonBase.Command="{Binding ViewModel.CopySNCommand}" ButtonBase.CommandParameter="{Binding ElementName=RemotePasswordBox}">
+            <ContentControl.Content>
+              <Lang Key="Auth:Copy" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+            </ContentControl.Content>
+          </controls:Button>
+        </Grid>
+        <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Margin="0,8,0,0" FontSize="15">
+          <TextBlock.Text>
+            <Lang Key="Server:VPN:VerificationCode" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+          </TextBlock.Text>
+        </TextBlock>
+        <controls:PasswordBox Name="RemotePasswordBox" Grid.Row="3" Grid.Column="1" Margin="0,8,0,0" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" PasswordChar="*" UIElement.IsEnabled="{Binding ViewModel.IsServerStarted, Converter={StaticResource BooleanReverseConverter}}" TextBox.Text="{Binding ViewModel.RemoteStartOptions.VerifCode}">
+          <!--Unknown connection ID: 1-->
+        </controls:PasswordBox>
+        <TextBlock Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Margin="0,8,0,0" FontSize="15">
+          <TextBlock.Text>
+            <Lang Key="Server:VPN:DataTransmission" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+          </TextBlock.Text>
+        </TextBlock>
+        <Grid Row="4" Column="1" Margin="2,12,0,0" IsEnabled="{Binding ViewModel.IsServerStarted, Converter={StaticResource BooleanReverseConverter}}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition />
+          </Grid.ColumnDefinitions>
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Margin="0,0,0,0" VerticalAlignment="Center" FontSize="15">
+              <TextBlock.Text>
+                <Lang Key="Server:VPN:IsEncry" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </TextBlock.Text>
+            </TextBlock>
+            <controls:ToggleSwitch Margin="10,0,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" ToggleButton.IsChecked="{Binding ViewModel.RemoteStartOptions.UseEncry, Mode=TwoWay}" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Grid.Column="1">
+            <TextBlock Margin="0,0,0,0" VerticalAlignment="Center" FontSize="15">
+              <TextBlock.Text>
+                <Lang Key="Server:VPN:IsCompress" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </TextBlock.Text>
+            </TextBlock>
+            <controls:ToggleSwitch Margin="10,0,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" ToggleButton.IsChecked="{Binding ViewModel.RemoteStartOptions.UseCompress, Mode=TwoWay}" />
+          </StackPanel>
+        </Grid>
+      </Grid>
+    </controls:CardExpander>
+    <WrapPanel Margin="0,8,0,0" Visibility="{Binding ViewModel.IsServerStarted, Converter={StaticResource BooleanToVisibilityConverter}}">
+      <controls:SymbolIcon xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" Symbol="CheckmarkCircle24" Margin="0,0,8,0" Control.Foreground="#FF008000" Control.FontSize="18" UIElement.Visibility="{Binding ViewModel.ConnectStatus, Converter={StaticResource BooleanToVisibilityConverter}}" />
+      <wui:SymbolIcon Symbol="ErrorCircle24" Margin="0,0,8,0" Control.Foreground="#FFFF0000" Control.FontSize="18" UIElement.Visibility="{Binding ViewModel.ConnectStatus, Converter={StaticResource NotBooleanToVisibilityConverter}}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" />
+      <TextBlock FontSize="15" Text="{Binding ViewModel.ConnectStatusText}" />
+    </WrapPanel>
+  </StackPanel>
+</ui:UiPage>

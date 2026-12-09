@@ -1,0 +1,206 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui:UiPage x:Class="CMS.Supervisor.Views.Pages.DashboardPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:CMS.Supervisor.Views.Pages" xmlns:app="clr-namespace:CMS.Supervisor" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:lang="https://github.com/Cricle/Ao.Lang" xmlns:me="clr-namespace:CMS.Supervisor" Page.Title="DashboardPage" Page.Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+  <ScrollViewer me:TouchHelper.TouchEnable="True">
+    <VirtualizingStackPanel IsVirtualizing="True" VirtualizationMode="Recycling" Margin="30,0">
+      <Grid>
+        <StackPanel>
+          <controls:CardExpander Margin="0 10 0 10" Control.Padding="15 23" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+            <HeaderedContentControl.Header>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock FontSize="15" Grid.Column="0" VerticalAlignment="Center">
+                  <TextBlock.Text>
+                    <wpf:Lang xmlns:wpf="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Server:Client:Title" />
+                  </TextBlock.Text>
+                </TextBlock>
+              </Grid>
+            </HeaderedContentControl.Header>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <TextBlock FontSize="15" Grid.Column="0" VerticalAlignment="Center" Visibility="{Binding ViewModel.VisionOtherVisibility}">
+                <TextBlock.Text>
+                  <Lang Key="Server:Client:WebVision" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <StackPanel Orientation="Horizontal" Grid.Column="1" HorizontalAlignment="Right" Visibility="{Binding ViewModel.VisionOtherVisibility}">
+                <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding ViewModel.Info.Client.VisionUrl}" />
+                <controls:Button Margin="10,0" Control.Padding="10 5" HorizontalAlignment="Right" Width="100" VerticalAlignment="Stretch" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" ButtonBase.Command="{Binding ViewModel.VisitWebVisionCommand}">
+                  <ContentControl.Content>
+                    <Lang Key="Server:Client:Visit" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </ContentControl.Content>
+                </controls:Button>
+              </StackPanel>
+              <TextBlock FontSize="15" Grid.Column="0" Grid.Row="1" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,10,0,0">
+                <TextBlock.Text>
+                  <Lang Key="Server:Client:WebEditor" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="1" Grid.Row="1" Margin="0,10,0,0">
+                <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding ViewModel.Info.Client.EditorUrl}" />
+                <controls:Button Margin="10,0" Control.Padding="10 5" HorizontalAlignment="Right" Width="100" VerticalAlignment="Stretch" ButtonBase.Command="{Binding ViewModel.VisitWebEditorCommand}">
+                  <ContentControl.Content>
+                    <Lang Key="Server:Client:Visit" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </ContentControl.Content>
+                </controls:Button>
+              </StackPanel>
+              <TextBlock FontSize="15" Grid.Column="0" Grid.Row="2" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,10,0,0">
+                <TextBlock.Text>
+                  <Lang Key="Server:Client:DebugVariable" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="1" Grid.Row="2" Margin="0,10,0,0">
+                <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding ViewModel.Info.Client.DebugVariableUrl}" />
+                <controls:Button Margin="10,0" Control.Padding="10 5" HorizontalAlignment="Right" Width="100" VerticalAlignment="Stretch" ButtonBase.Command="{Binding ViewModel.VisitDebugVariableCommand}">
+                  <ContentControl.Content>
+                    <Lang Key="Server:Client:Visit" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </ContentControl.Content>
+                </controls:Button>
+              </StackPanel>
+              <TextBlock FontSize="15" Grid.Column="0" Grid.Row="3" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,10,0,0">
+                <TextBlock.Text>
+                  <Lang Key="Server:Client:EventDebug" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <controls:ToggleSwitch Grid.Row="3" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,10,10,0" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" ToggleButton.IsChecked="{Binding ViewModel.EventDebugEnabled}" />
+              <TextBlock FontSize="15" Grid.Column="0" Grid.Row="4" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,10,0,0">
+                <TextBlock.Text>
+                  <Lang Key="Server:Client:ServerDebug" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <controls:ToggleSwitch Grid.Row="4" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,10,10,0" ToggleButton.IsChecked="{Binding ViewModel.ServerDebugEnabled}" />
+            </Grid>
+          </controls:CardExpander>
+          <wui:CardExpander Margin="0 10 0 10" Control.Padding="15 23" UIElement.Visibility="{Binding ViewModel.VisionOtherVisibility}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+            <HeaderedContentControl.Header>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock FontSize="15" Grid.Column="0" VerticalAlignment="Center">
+                  <TextBlock.Text>
+                    <Lang Key="Server:ProjectInfo:Title" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </TextBlock.Text>
+                </TextBlock>
+              </Grid>
+            </HeaderedContentControl.Header>
+            <Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <TextBlock FontSize="15" Grid.Column="0" VerticalAlignment="Center">
+                <TextBlock.Text>
+                  <Lang Key="Server:ProjectInfo:Name" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <TextBlock FontSize="15" VerticalAlignment="Center" TextWrapping="Wrap" Grid.Column="1" Margin="30,0,0,0" Text="{Binding ViewModel.Info.Project.Name, UpdateSourceTrigger=PropertyChanged}" />
+              <StackPanel Orientation="Horizontal" Grid.Column="2" HorizontalAlignment="Right">
+                <wui:Button Margin="10,0" Control.Padding="10 5" HorizontalAlignment="Right" Width="100" VerticalAlignment="Stretch" ButtonBase.Command="{Binding ViewModel.GoProjectSettingCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+                  <ContentControl.Content>
+                    <Lang Key="Server:ProjectInfo:Setting" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </ContentControl.Content>
+                </wui:Button>
+              </StackPanel>
+              <TextBlock FontSize="15" Grid.Column="0" Grid.Row="1" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,10,0,0">
+                <TextBlock.Text>
+                  <Lang Key="Server:ProjectInfo:Id" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <TextBlock FontSize="15" VerticalAlignment="Center" TextWrapping="Wrap" Grid.Column="1" Grid.Row="1" Margin="30,10,0,0" Text="{Binding ViewModel.Info.Project.Id, UpdateSourceTrigger=PropertyChanged}" />
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Grid.Row="1" Margin="0,10,0,0">
+                <wui:Button Margin="10,0" Control.Padding="10 5" HorizontalAlignment="Right" Width="100" VerticalAlignment="Stretch" ButtonBase.Command="{Binding ViewModel.CopyProjectIdCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+                  <ContentControl.Content>
+                    <Lang Key="Server:ProjectInfo:Copy" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </ContentControl.Content>
+                </wui:Button>
+              </StackPanel>
+              <TextBlock FontSize="15" Grid.Column="0" Grid.Row="2" Margin="0,10,0,0" VerticalAlignment="Center" TextWrapping="Wrap">
+                <TextBlock.Text>
+                  <Lang Key="Server:ProjectInfo:Version" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <TextBlock FontSize="15" VerticalAlignment="Center" Grid.Column="1" Grid.Row="2" Margin="30,10,0,0" Text="{Binding ViewModel.Info.Project.Version, UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+          </wui:CardExpander>
+          <wui:CardExpander Margin="0 10 0 10" Control.Padding="15 23" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+            <HeaderedContentControl.Header>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock FontSize="15" Grid.Column="0" VerticalAlignment="Center">
+                  <TextBlock.Text>
+                    <Lang Key="Server:Storage:Title" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </TextBlock.Text>
+                </TextBlock>
+              </Grid>
+            </HeaderedContentControl.Header>
+            <Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <TextBlock FontSize="15" Grid.Column="0" VerticalAlignment="Center">
+                <TextBlock.Text>
+                  <Lang Key="Server:Storage:LogPath" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <TextBlock FontSize="15" VerticalAlignment="Center" TextWrapping="Wrap" Grid.Column="1" Margin="30,0,0,0" Text="{Binding ViewModel.Info.Storage.LogPath}" />
+              <StackPanel Orientation="Horizontal" Grid.Column="2" HorizontalAlignment="Right">
+                <wui:Button Margin="10,0" Control.Padding="10 5" HorizontalAlignment="Right" Width="100" VerticalAlignment="Stretch" ButtonBase.Command="{Binding ViewModel.CopyLogStoragePathCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+                  <ContentControl.Content>
+                    <Lang Key="Server:Storage:Copy" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </ContentControl.Content>
+                </wui:Button>
+                <wui:Button Margin="10,0" Control.Padding="10 5" HorizontalAlignment="Right" Width="100" VerticalAlignment="Stretch" ButtonBase.Command="{Binding ViewModel.ExportLogCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+                  <ContentControl.Content>
+                    <Lang Key="Server:Storage:Export" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </ContentControl.Content>
+                </wui:Button>
+              </StackPanel>
+              <TextBlock FontSize="15" Grid.Column="0" Grid.Row="1" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,10,0,0" Visibility="{Binding ViewModel.VisionOtherVisibility}">
+                <TextBlock.Text>
+                  <Lang Key="Server:Storage:ProjectPath" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <TextBlock FontSize="15" VerticalAlignment="Center" TextWrapping="Wrap" Grid.Column="1" Grid.Row="1" Margin="30,10,0,0" Text="{Binding ViewModel.Info.Storage.ProjectPath}" Visibility="{Binding ViewModel.VisionOtherVisibility}" />
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Grid.Row="1" Margin="0,10,0,0" Visibility="{Binding ViewModel.VisionOtherVisibility}">
+                <wui:Button Margin="10,0" Control.Padding="10 5" HorizontalAlignment="Right" Width="100" VerticalAlignment="Stretch" ButtonBase.Command="{Binding ViewModel.CopyProjectStoragePathCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+                  <ContentControl.Content>
+                    <Lang Key="Server:Storage:Copy" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </ContentControl.Content>
+                </wui:Button>
+              </StackPanel>
+            </Grid>
+          </wui:CardExpander>
+        </StackPanel>
+      </Grid>
+    </VirtualizingStackPanel>
+  </ScrollViewer>
+</ui:UiPage>

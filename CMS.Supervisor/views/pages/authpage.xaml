@@ -1,0 +1,270 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui:UiPage x:Class="CMS.Supervisor.Views.Pages.AuthPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:CMS.Supervisor.Views.Pages" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:lang="https://github.com/Cricle/Ao.Lang" xmlns:dlang="clr-namespace:CMS.Supervisor" xmlns:me="clr-namespace:CMS.Supervisor" Page.Title="LogsPage" Page.Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="Auth.ActiveButton" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" TargetType="{x:Type controls:Button}" BasedOn="{StaticResource DefaultUiButtonStyle}">
+        <Setter Property="FrameworkElement.Margin" Value="0,0,16,0" />
+        <Setter Property="controls:Button.Appearance" Value="Secondary" />
+        <Setter Property="Control.Padding" Value="30,6" />
+        <Setter Property="FrameworkElement.HorizontalAlignment" Value="Right" />
+        <Setter Property="FrameworkElement.VerticalAlignment" Value="Center" />
+      </Style>
+      <Style x:Key="StatusTextBlock" TargetType="{x:Type TextBlock}">
+        <Style.Triggers>
+          <DataTrigger Value="false" Binding="{Binding ViewModel.Active}">
+            <DataTrigger.Setters>
+              <Setter Property="Foreground" Value="#F44336" />
+            </DataTrigger.Setters>
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <ScrollViewer me:TouchHelper.TouchEnable="True">
+    <VirtualizingStackPanel Margin="30,0,30,18" IsVirtualizing="True" VirtualizationMode="Recycling">
+      <controls:CardAction Margin="0 0 0 10" Control.Padding="15" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" IsChevronVisible="False">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto" />
+            <ColumnDefinition />
+          </Grid.ColumnDefinitions>
+          <Grid Column="1" Margin="20,0,0,10">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*" />
+              <RowDefinition Height="*" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock TextWrapping="WrapWithOverflow" VerticalAlignment="Center" FontSize="15">
+              <Run>
+                <Run.Text>
+                  <wpf:Lang xmlns:wpf="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Auth:SN" />
+                </Run.Text>
+              </Run> <Run Text=":" /></TextBlock>
+            <TextBlock TextWrapping="WrapWithOverflow" VerticalAlignment="Center" FontSize="15" Grid.Column="1" Margin="10,0,0,0" Text="{Binding ViewModel.Sn}" />
+            <controls:Button Margin="0,0,35,0" Appearance="Secondary" Control.Padding="30,6" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" ButtonBase.Command="{Binding ViewModel.CopySNCommand}">
+              <ContentControl.Content>
+                <Lang Key="Auth:Copy" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </ContentControl.Content>
+            </controls:Button>
+            <TextBlock TextWrapping="WrapWithOverflow" VerticalAlignment="Center" FontSize="15" Grid.Row="1" Margin="0,8,0,8">
+              <Run>
+                <Run.Text>
+                  <Lang Key="Auth:Status" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </Run.Text>
+              </Run> <Run Text=":" /></TextBlock>
+            <TextBlock Style="{StaticResource StatusTextBlock}" TextWrapping="WrapWithOverflow" VerticalAlignment="Center" Margin="10,0,0,0" FontSize="15" Grid.Row="1" Grid.Column="1">
+              <Run Text="{Binding ViewModel.Status}" /> <Image Source="/Resources/Images/help.png" Width="16" Visibility="{Binding ViewModel.FailReasonShow}"><FrameworkElement.ToolTip><ToolTip MaxWidth="1000"><TextBlock TextWrapping="Wrap" Text="{Binding ViewModel.FailReason}" /></ToolTip></FrameworkElement.ToolTip></Image></TextBlock>
+            <TextBlock TextWrapping="WrapWithOverflow" VerticalAlignment="Center" FontSize="15" Grid.Row="2" Margin="0,8,0,0">
+              <Run>
+                <Run.Text>
+                  <Lang Key="Auth:ExpireTime" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </Run.Text>
+              </Run> <Run Text=":" /></TextBlock>
+            <TextBlock TextWrapping="WrapWithOverflow" VerticalAlignment="Center" FontSize="15" Grid.Row="2" Grid.Column="1" Margin="10,8,0,0" Text="{Binding ViewModel.ExpireTime}" />
+          </Grid>
+          <Border BorderThickness="1" Background="#FFFFFFFF" CornerRadius="6" Padding="6" Width="80" Height="80" Grid.Column="0">
+            <Image Stretch="Fill" Source="{Binding ViewModel.QrCode}" />
+          </Border>
+        </Grid>
+      </controls:CardAction>
+      <controls:CardExpander Margin="0,8,0,0" UIElement.IsEnabled="True" Expander.IsExpanded="True" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+        <HeaderedContentControl.Header>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock FontSize="15" Grid.Column="0" VerticalAlignment="Center">
+              <TextBlock.Text>
+                <Lang Key="SLM:Intro" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </TextBlock.Text>
+            </TextBlock>
+            <controls:Button Style="{StaticResource Auth.ActiveButton}" Grid.Column="1" ButtonBase.Command="{Binding ViewModel.GetIotDeviceCommand}">
+              <ContentControl.Content>
+                <Lang Key="SLM:GetLicense" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </ContentControl.Content>
+            </controls:Button>
+          </Grid>
+        </HeaderedContentControl.Header>
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" FontSize="15">
+            <TextBlock.Text>
+              <Lang Key="SLM:DeviceID" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+            </TextBlock.Text>
+          </TextBlock>
+          <TextBlock Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Text="{Binding ViewModel.IotDeviceId}" />
+          <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,15,0,0" VerticalAlignment="Center" FontSize="15">
+            <TextBlock.Text>
+              <Lang Key="SLM:OriginPassword" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+            </TextBlock.Text>
+          </TextBlock>
+          <TextBlock Grid.Row="1" Grid.Column="1" Margin="0,15,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" Text="{Binding ViewModel.OriSecKey}" />
+        </Grid>
+      </controls:CardExpander>
+      <wui:CardExpander Margin="0,8,0,0" UIElement.IsEnabled="True" Expander.IsExpanded="True" UIElement.Visibility="{Binding ViewModel.AuthShow}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+        <HeaderedContentControl.Header>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock FontSize="15" Grid.Column="0" VerticalAlignment="Center">
+              <TextBlock.Text>
+                <Lang Key="Auth:AuthMgr:Manager" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </TextBlock.Text>
+            </TextBlock>
+          </Grid>
+        </HeaderedContentControl.Header>
+        <Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <FrameworkElement.Resources>
+            <ResourceDictionary>
+              <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}">
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontSize" Value="15" />
+              </Style>
+              <Style x:Key="{x:Type Button}" TargetType="{x:Type Button}" BasedOn="{StaticResource Auth.ActiveButton}">
+                <Setter Property="FrameworkElement.Margin" Value="0,5,16,0" />
+              </Style>
+            </ResourceDictionary>
+          </FrameworkElement.Resources>
+          <TextBlock Grid.Row="0">
+            <TextBlock.Text>
+              <Lang Key="Auth:AuthMgr:KeyAuth" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+            </TextBlock.Text>
+          </TextBlock>
+          <wui:Button Grid.Column="1" ButtonBase.Command="{Binding ViewModel.ActiveKeyAuthCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+            <ContentControl.Content>
+              <Lang Key="Auth:Activate" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+            </ContentControl.Content>
+          </wui:Button>
+          <TextBlock Grid.Row="1">
+            <TextBlock.Text>
+              <Lang Key="Auth:AuthMgr:HardwareAuth" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+            </TextBlock.Text>
+          </TextBlock>
+          <wui:Button Grid.Row="1" Grid.Column="1" ButtonBase.Command="{Binding ViewModel.HardwareAuthCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+            <ContentControl.Content>
+              <Lang Key="Auth:Activate" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+            </ContentControl.Content>
+          </wui:Button>
+          <TextBlock Grid.Row="2">
+            <TextBlock.Text>
+              <Lang Key="Auth:AuthMgr:OfflineFileAuth" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+            </TextBlock.Text>
+          </TextBlock>
+          <wui:Button Grid.Row="2" Grid.Column="1" ButtonBase.Command="{Binding ViewModel.ActivateCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+            <ContentControl.Content>
+              <Lang Key="Auth:Activate" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+            </ContentControl.Content>
+          </wui:Button>
+        </Grid>
+      </wui:CardExpander>
+      <wui:CardExpander Margin="0,8,0,0" UIElement.IsEnabled="True" Expander.IsExpanded="True" UIElement.Visibility="{Binding ViewModel.ActivedShow}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+        <HeaderedContentControl.Header>
+          <Grid>
+            <TextBlock FontSize="15" Grid.Column="0" VerticalAlignment="Center">
+              <TextBlock.Text>
+                <Lang Key="Auth:AuthMgr:Manager" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </TextBlock.Text>
+            </TextBlock>
+          </Grid>
+        </HeaderedContentControl.Header>
+        <Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="3*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" FontSize="15">
+            <Run Text="{Binding ViewModel.CurrentAuth}" /> <Run><Run.Text><Lang Key="Auth:AuthMgr:CurrentUsing" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" /></Run.Text></Run> <TextBlock Margin="0,2,0,0"><FrameworkElement.ToolTip><Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Auth:Tips:Auth" /></FrameworkElement.ToolTip><Image Source="/Resources/Images/help.png" Width="18" Stretch="Fill" /></TextBlock></TextBlock>
+          <StackPanel Orientation="Horizontal" Grid.Column="1" HorizontalAlignment="Right">
+            <FrameworkElement.Resources>
+              <ResourceDictionary>
+                <Style x:Key="{x:Type Button}" TargetType="{x:Type Button}" BasedOn="{StaticResource Auth.ActiveButton}">
+                  <Setter Property="FrameworkElement.Margin" Value="5,0,0,0" />
+                </Style>
+              </ResourceDictionary>
+            </FrameworkElement.Resources>
+            <wui:Button ButtonBase.Command="{Binding ViewModel.OnlineUpdateCommand}" UIElement.Visibility="{Binding ViewModel.OnlineUpdateShow}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+              <ContentControl.Content>
+                <Lang Key="Auth:AuthMgr:OnlineUpdate" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </ContentControl.Content>
+            </wui:Button>
+            <wui:Button ButtonBase.Command="{Binding ViewModel.AuthFileUpdateCommand}" UIElement.Visibility="{Binding ViewModel.FileUpdateShow}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+              <ContentControl.Content>
+                <Lang Key="Auth:AuthMgr:AuthFileUpdate" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </ContentControl.Content>
+            </wui:Button>
+            <wui:Button ButtonBase.Command="{Binding ViewModel.RevokeAuthCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+              <ContentControl.Content>
+                <Lang Key="Auth:AuthMgr:RevokeAuth" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </ContentControl.Content>
+            </wui:Button>
+          </StackPanel>
+          <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,24,0,0" VerticalAlignment="Center" FontSize="15">
+            <TextBlock.Text>
+              <Lang Key="Auth:AuthMgr:HardwareId" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+            </TextBlock.Text>
+          </TextBlock>
+          <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+            <TextBlock VerticalAlignment="Center" FontSize="15" Text="{Binding ViewModel.AuthSn}" />
+            <wui:Button Control.Padding="0" Margin="5,0,0,0" Control.Background="#00FFFFFF" Control.BorderThickness="0" ButtonBase.Command="{Binding ViewModel.CopyAuthSNCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+              <ContentControl.Content>
+                <Image Source="/Resources/Images/copy.png" Width="16" />
+              </ContentControl.Content>
+            </wui:Button>
+          </StackPanel>
+          <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,24,0,0" VerticalAlignment="Center" FontSize="15">
+            <TextBlock.Text>
+              <Lang Key="Auth:Status" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+            </TextBlock.Text>
+          </TextBlock>
+          <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+            <TextBlock Grid.Row="2" Grid.Column="1" Margin="0,6,6,0" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource StatusTextBlock}" Text="{Binding ViewModel.Status}" />
+            <Image Source="/Resources/Images/help.png" Width="16" Visibility="{Binding ViewModel.FailReasonShow}">
+              <FrameworkElement.ToolTip>
+                <ToolTip MaxWidth="1000">
+                  <TextBlock TextWrapping="Wrap" Text="{Binding ViewModel.FailReason}" />
+                </ToolTip>
+              </FrameworkElement.ToolTip>
+            </Image>
+          </StackPanel>
+          <TextBlock Grid.Row="3" Grid.Column="0" Margin="0,24,0,0" VerticalAlignment="Center" FontSize="15">
+            <TextBlock.Text>
+              <Lang Key="Auth:ExpireTime" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+            </TextBlock.Text>
+          </TextBlock>
+          <TextBlock Grid.Row="3" Grid.Column="1" Margin="0,24,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" Text="{Binding ViewModel.ExpireTime}" />
+        </Grid>
+      </wui:CardExpander>
+    </VirtualizingStackPanel>
+  </ScrollViewer>
+</ui:UiPage>

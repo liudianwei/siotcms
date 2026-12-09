@@ -1,0 +1,198 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>CMS.Supervisor</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>True</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net8.0-windows10.0.17763.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ApplicationDefinition Remove="CMS.Supervisor\App.xaml" />
+    <ApplicationDefinition Include="CMS.Supervisor\App.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="app.xaml" />
+    <Page Remove="CMS.Supervisor.Views.Controls\BackupManager.xaml" />
+    <Page Remove="CMS.Supervisor.Views.Controls\GuideControl.xaml" />
+    <Page Remove="CMS.Supervisor.Views.Controls\TimePicker.xaml" />
+    <Page Remove="CMS.Supervisor.Views.OnlineUpdate\UpdateWindow.xaml" />
+    <Page Remove="CMS.Supervisor.Views.Windows\AuthRevokeView.xaml" />
+    <Page Remove="CMS.Supervisor.Views.Windows\ClickSoundView.xaml" />
+    <Page Remove="CMS.Supervisor.Views.Windows\ConfirmView.xaml" />
+    <Page Remove="CMS.Supervisor.Views.Windows\KeyActivationView.xaml" />
+    <Page Remove="CMS.Supervisor.Views.Windows\LogExportView.xaml" />
+    <Page Remove="CMS.Supervisor.Views.Windows\MessageView.xaml" />
+    <Page Remove="CMS.Supervisor.Views.Windows\PluginConfict.xaml" />
+    <Page Remove="CMS.Supervisor.Views.Windows\ProjectActions.xaml" />
+    <Page Remove="CMS.Supervisor.Views.Windows\ProjectConfict.xaml" />
+    <Page Remove="CMS.Supervisor.Views.Windows\ProjectDeleteView.xaml" />
+    <Page Remove="CMS.Supervisor.Views.Windows\ProjectExportView.xaml" />
+    <Page Remove="CMS.Supervisor.Views.Windows\ProjectManager.xaml" />
+    <Page Remove="CMS.Supervisor.Views.Windows\ProjectRestoreModeWindow.xaml" />
+    <Page Remove="CMS.Supervisor.Views.Windows\TimerSettingView.xaml" />
+    <Page Remove="CMS.Supervisor.Views.Windows\TrialView.xaml" />
+    <Page Remove="themes\resourcesdictionary.xaml" />
+    <Page Remove="views\container.xaml" />
+    <Page Remove="views\onlineupdate\updateprocesswindow.xaml" />
+    <Page Remove="views\pages\aboutpage.xaml" />
+    <Page Remove="views\pages\authpage.xaml" />
+    <Page Remove="views\pages\dashboardpage.xaml" />
+    <Page Remove="views\pages\logspage.xaml" />
+    <Page Remove="views\pages\plugininstallview.xaml" />
+    <Page Remove="views\pages\pluginpage.xaml" />
+    <Page Remove="views\pages\projectpage.xaml" />
+    <Page Remove="views\pages\remotepage.xaml" />
+    <Page Remove="views\pages\serverpage.xaml" />
+    <Page Remove="views\pages\settingspage.xaml" />
+    <Page Remove="views\windows\loginsettingwindow.xaml" />
+    <Page Remove="views\windows\multiscreenview.xaml" />
+    <Page Remove="views\windows\progressview.xaml" />
+    <Page Remove="views\windows\viewselectview.xaml" />
+    <Page Include="CMS.Supervisor.Views.Controls\BackupManager.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/controls/backupmanager.xaml" />
+    <Page Include="CMS.Supervisor.Views.Controls\GuideControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/controls/guidecontrol.xaml" />
+    <Page Include="CMS.Supervisor.Views.Controls\TimePicker.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/controls/timepicker.xaml" />
+    <Page Include="CMS.Supervisor.Views.OnlineUpdate\UpdateWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/onlineupdate/updatewindow.xaml" />
+    <Page Include="CMS.Supervisor.Views.Windows\AuthRevokeView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/authrevokeview.xaml" />
+    <Page Include="CMS.Supervisor.Views.Windows\ClickSoundView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/clicksoundview.xaml" />
+    <Page Include="CMS.Supervisor.Views.Windows\ConfirmView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/confirmview.xaml" />
+    <Page Include="CMS.Supervisor.Views.Windows\KeyActivationView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/keyactivationview.xaml" />
+    <Page Include="CMS.Supervisor.Views.Windows\LogExportView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/logexportview.xaml" />
+    <Page Include="CMS.Supervisor.Views.Windows\MessageView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/messageview.xaml" />
+    <Page Include="CMS.Supervisor.Views.Windows\PluginConfict.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/pluginconflict.xaml" />
+    <Page Include="CMS.Supervisor.Views.Windows\ProjectActions.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/projectactions.xaml" />
+    <Page Include="CMS.Supervisor.Views.Windows\ProjectConfict.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/projectconflict.xaml" />
+    <Page Include="CMS.Supervisor.Views.Windows\ProjectDeleteView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/projectdeleteview.xaml" />
+    <Page Include="CMS.Supervisor.Views.Windows\ProjectExportView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/projectexportview.xaml" />
+    <Page Include="CMS.Supervisor.Views.Windows\ProjectManager.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/projectmanager.xaml" />
+    <Page Include="CMS.Supervisor.Views.Windows\ProjectRestoreModeWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/projectrestoremodewindow.xaml" />
+    <Page Include="CMS.Supervisor.Views.Windows\TimerSettingView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/timersettingview.xaml" />
+    <Page Include="CMS.Supervisor.Views.Windows\TrialView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/trial.xaml" />
+    <Page Include="themes\resourcesdictionary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="themes/resourcesdictionary.xaml" />
+    <Page Include="views\container.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/container.xaml" />
+    <Page Include="views\onlineupdate\updateprocesswindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/onlineupdate/updateprocesswindow.xaml" />
+    <Page Include="views\pages\aboutpage.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/pages/aboutpage.xaml" />
+    <Page Include="views\pages\authpage.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/pages/authpage.xaml" />
+    <Page Include="views\pages\dashboardpage.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/pages/dashboardpage.xaml" />
+    <Page Include="views\pages\logspage.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/pages/logspage.xaml" />
+    <Page Include="views\pages\plugininstallview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/pages/plugininstallview.xaml" />
+    <Page Include="views\pages\pluginpage.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/pages/pluginpage.xaml" />
+    <Page Include="views\pages\projectpage.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/pages/projectpage.xaml" />
+    <Page Include="views\pages\remotepage.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/pages/remotepage.xaml" />
+    <Page Include="views\pages\serverpage.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/pages/serverpage.xaml" />
+    <Page Include="views\pages\settingspage.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/pages/settingspage.xaml" />
+    <Page Include="views\windows\loginsettingwindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/loginsettingwindow.xaml" />
+    <Page Include="views\windows\multiscreenview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/multiscreenview.xaml" />
+    <Page Include="views\windows\progressview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/progressview.xaml" />
+    <Page Include="views\windows\viewselectview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/windows/viewselectview.xaml" />
+    <Resource Remove="resources\app.ico" />
+    <Resource Remove="resources\audio\audio1.wav" />
+    <Resource Remove="resources\audio\audio2.wav" />
+    <Resource Remove="resources\audio\audio3.wav" />
+    <Resource Remove="resources\audio\audio4.wav" />
+    <Resource Remove="resources\audio\audio5.wav" />
+    <Resource Remove="resources\images\apiaccess.png" />
+    <Resource Remove="resources\images\applicationicon-1024.png" />
+    <Resource Remove="resources\images\applicationicon-256.png" />
+    <Resource Remove="resources\images\builtinlightweightdatabase.png" />
+    <Resource Remove="resources\images\builtinmysql.png" />
+    <Resource Remove="resources\images\close-noborder.png" />
+    <Resource Remove="resources\images\close.png" />
+    <Resource Remove="resources\images\copy.png" />
+    <Resource Remove="resources\images\customdatabase.png" />
+    <Resource Remove="resources\images\delete.png" />
+    <Resource Remove="resources\images\downpull.png" />
+    <Resource Remove="resources\images\fail.png" />
+    <Resource Remove="resources\images\help.png" />
+    <Resource Remove="resources\images\icon_add.png" />
+    <Resource Remove="resources\images\icon_down.png" />
+    <Resource Remove="resources\images\icon_equal.png" />
+    <Resource Remove="resources\images\icon_up.png" />
+    <Resource Remove="resources\images\importproject.png" />
+    <Resource Remove="resources\images\logo.png" />
+    <Resource Remove="resources\images\logo_large.png" />
+    <Resource Remove="resources\images\mulitiscreen.png" />
+    <Resource Remove="resources\images\play.png" />
+    <Resource Remove="resources\images\restoreproject.png" />
+    <Resource Remove="resources\images\success.png" />
+    <Resource Remove="resources\images\time.png" />
+    <Resource Remove="resources\images\trial.png" />
+    <Resource Remove="resources\images\view_add.png" />
+    <Resource Remove="resources\images\关闭.png" />
+    <Resource Remove="resources\images\底图合并.png" />
+    <Resource Include="resources\app.ico" LogicalName="resources/app.ico" />
+    <Resource Include="resources\audio\audio1.wav" LogicalName="resources/audio/audio1.wav" />
+    <Resource Include="resources\audio\audio2.wav" LogicalName="resources/audio/audio2.wav" />
+    <Resource Include="resources\audio\audio3.wav" LogicalName="resources/audio/audio3.wav" />
+    <Resource Include="resources\audio\audio4.wav" LogicalName="resources/audio/audio4.wav" />
+    <Resource Include="resources\audio\audio5.wav" LogicalName="resources/audio/audio5.wav" />
+    <Resource Include="resources\images\apiaccess.png" LogicalName="resources/images/apiaccess.png" />
+    <Resource Include="resources\images\applicationicon-1024.png" LogicalName="resources/images/applicationicon-1024.png" />
+    <Resource Include="resources\images\applicationicon-256.png" LogicalName="resources/images/applicationicon-256.png" />
+    <Resource Include="resources\images\builtinlightweightdatabase.png" LogicalName="resources/images/builtinlightweightdatabase.png" />
+    <Resource Include="resources\images\builtinmysql.png" LogicalName="resources/images/builtinmysql.png" />
+    <Resource Include="resources\images\close-noborder.png" LogicalName="resources/images/close-noborder.png" />
+    <Resource Include="resources\images\close.png" LogicalName="resources/images/close.png" />
+    <Resource Include="resources\images\copy.png" LogicalName="resources/images/copy.png" />
+    <Resource Include="resources\images\customdatabase.png" LogicalName="resources/images/customdatabase.png" />
+    <Resource Include="resources\images\delete.png" LogicalName="resources/images/delete.png" />
+    <Resource Include="resources\images\downpull.png" LogicalName="resources/images/downpull.png" />
+    <Resource Include="resources\images\fail.png" LogicalName="resources/images/fail.png" />
+    <Resource Include="resources\images\help.png" LogicalName="resources/images/help.png" />
+    <Resource Include="resources\images\icon_add.png" LogicalName="resources/images/icon_add.png" />
+    <Resource Include="resources\images\icon_down.png" LogicalName="resources/images/icon_down.png" />
+    <Resource Include="resources\images\icon_equal.png" LogicalName="resources/images/icon_equal.png" />
+    <Resource Include="resources\images\icon_up.png" LogicalName="resources/images/icon_up.png" />
+    <Resource Include="resources\images\importproject.png" LogicalName="resources/images/importproject.png" />
+    <Resource Include="resources\images\logo.png" LogicalName="resources/images/logo.png" />
+    <Resource Include="resources\images\logo_large.png" LogicalName="resources/images/logo_large.png" />
+    <Resource Include="resources\images\mulitiscreen.png" LogicalName="resources/images/mulitiscreen.png" />
+    <Resource Include="resources\images\play.png" LogicalName="resources/images/play.png" />
+    <Resource Include="resources\images\restoreproject.png" LogicalName="resources/images/restoreproject.png" />
+    <Resource Include="resources\images\success.png" LogicalName="resources/images/success.png" />
+    <Resource Include="resources\images\time.png" LogicalName="resources/images/time.png" />
+    <Resource Include="resources\images\trial.png" LogicalName="resources/images/trial.png" />
+    <Resource Include="resources\images\view_add.png" LogicalName="resources/images/view_add.png" />
+    <Resource Include="resources\images\关闭.png" LogicalName="resources/images/关闭.png" />
+    <Resource Include="resources\images\底图合并.png" LogicalName="resources/images/底图合并.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CMS.Supervisor.Core\CMS.Supervisor.Core.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Authorization\CMS.Framework.Authorization.csproj" />
+    <ProjectReference Include="..\CMS.HotPlug.Core\CMS.HotPlug.Core.csproj" />
+    <ProjectReference Include="..\CMS.Supervisor.Api\CMS.Supervisor.Api.csproj" />
+    <ProjectReference Include="..\CMS.HotPlug.Manager\CMS.HotPlug.Manager.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" ExcludeAssets="analyzers" />
+    <PackageReference Include="WPF-UI" Version="2.1.0" />
+    <PackageReference Include="Ao.Lang.Wpf" Version="4.2.2" />
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.122" />
+    <PackageReference Include="Microsoft.Toolkit.Uwp.Notifications" Version="7.1.3" />
+    <PackageReference Include="Notifications.Wpf.Core" Version="1.4.1" />
+    <PackageReference Include="HtmlRenderer.WPF" Version="1.5.0.6" />
+    <PackageReference Include="Net.Codecrete.QrCodeGenerator" Version="2.0.6" />
+    <PackageReference Include="Ookii.Dialogs.Wpf" Version="5.0.1" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.0" />
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+    <PackageReference Include="Microsoft.Diagnostics.Runtime" Version="3.1.512801" />
+    <Reference Include="Ao.Lang"><HintPath>..\..\CMS Editor 25H2\host\Ao.Lang.dll</HintPath></Reference>
+    <Reference Include="Diagnostics.Helpers"><HintPath>..\..\CMS Editor 25H2\host\Diagnostics.Helpers.dll</HintPath></Reference>
+    <Reference Include="NLog"><HintPath>..\..\CMS Editor 25H2\host\NLog.dll</HintPath></Reference>
+    <Reference Include="NLog.Extensions.Logging"><HintPath>..\..\CMS Editor 25H2\host\NLog.Extensions.Logging.dll</HintPath></Reference>
+    <Reference Include="Quartz"><HintPath>..\..\CMS Editor 25H2\host\Quartz.dll</HintPath></Reference>
+    <Reference Include="Microsoft.Diagnostics.NETCore.Client"><HintPath>..\..\CMS Editor 25H2\host\Microsoft.Diagnostics.NETCore.Client.dll</HintPath></Reference>
+  </ItemGroup>
+  <Target Name="DisableMvvmAnalyzers" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Analyzer Remove="@(Analyzer)" Condition="$([System.String]::Copy('%(Filename)').Contains('CommunityToolkit.Mvvm'))" />
+    </ItemGroup>
+  </Target>
+</Project>

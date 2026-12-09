@@ -1,0 +1,109 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>CMS.Unit.Connection</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="AutoMapper">
+      <HintPath>..\..\CMS Editor 25H2\host\AutoMapper.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Connection.Models\CMS.Unit.Connection.Models.csproj" />
+    <ProjectReference Include="..\CMS.Project\CMS.Project.csproj" />
+    <ProjectReference Include="..\CMS.ConfigDb\CMS.ConfigDb.csproj" />
+    <Reference Include="DatabaseSchemaReader">
+      <HintPath>..\..\CMS Editor 25H2\host\DatabaseSchemaReader.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Connection.Abstractions\CMS.Unit.Connection.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Connection.Repository.Abstractions\CMS.Unit.Connection.Repository.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Abstractions\CMS.Unit.Variable.Abstractions.csproj" />
+    <Reference Include="Ao.Lang">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Lang.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.DataPipline\CMS.Framework.DataPipline.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Abstractions\CMS.Unit.RuntimeValue.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Environment\CMS.Environment.csproj" />
+    <ProjectReference Include="..\CMS.DataPersistence\CMS.DataPersistence.csproj" />
+    <ProjectReference Include="..\CMS.Framework.Variable\CMS.Framework.Variable.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Variable.Models\CMS.Unit.Variable.Models.csproj" />
+    <Reference Include="SqlKata.Execution">
+      <HintPath>..\..\CMS Editor 25H2\host\SqlKata.Execution.dll</HintPath>
+    </Reference>
+    <Reference Include="SqlKata">
+      <HintPath>..\..\CMS Editor 25H2\host\SqlKata.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Data">
+      <HintPath>..\..\CMS Editor 25H2\host\MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.Sqlite">
+      <HintPath>..\..\CMS Editor 25H2\host\Microsoft.Data.Sqlite.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.SqlClient">
+      <HintPath>..\..\CMS Editor 25H2\host\System.Data.SqlClient.dll</HintPath>
+    </Reference>
+    <Reference Include="Npgsql">
+      <HintPath>..\..\CMS Editor 25H2\host\Npgsql.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue.Models\CMS.Unit.RuntimeValue.Models.csproj" />
+    <ProjectReference Include="..\CMS.SiotSdk.UpCloud\CMS.SiotSdk.UpCloud.csproj" />
+    <Reference Include="NPOI">
+      <HintPath>..\..\CMS Editor 25H2\host\NPOI.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\SYC.SIOT.Client\SYC.SIOT.Client.csproj" />
+    <Reference Include="SqlParser">
+      <HintPath>..\..\CMS Editor 25H2\host\SqlParser.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Data.Abstractions\CMS.Unit.Data.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Data.Models\CMS.Unit.Data.Models.csproj" />
+    <Reference Include="Ao.Stock">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Stock.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Data\CMS.Unit.Data.csproj" />
+    <ProjectReference Include="..\CMS.DBDynamicAccess.Abstractions\CMS.DBDynamicAccess.Abstractions.csproj" />
+    <Reference Include="Ao.Stock.Kata">
+      <HintPath>..\..\CMS Editor 25H2\host\Ao.Stock.Kata.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\CMS Editor 25H2\host\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.SiotSdk.OpcUaServer\CMS.SiotSdk.OpcUaServer.csproj" />
+    <ProjectReference Include="..\CMS.Extensions.Variable\CMS.Extensions.Variable.csproj" />
+    <ProjectReference Include="..\CMS.Framework\CMS.Framework.csproj" />
+    <Reference Include="RestSharp">
+      <HintPath>..\..\CMS Editor 25H2\host\RestSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Polly">
+      <HintPath>..\..\CMS Editor 25H2\host\Polly.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Framework.Repository\CMS.Framework.Repository.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Data.Repository.Abstractions\CMS.Unit.Data.Repository.Abstractions.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Peripheral\CMS.Unit.Peripheral.csproj" />
+    <ProjectReference Include="..\CMS.Unit.Peripheral.Models\CMS.Unit.Peripheral.Models.csproj" />
+    <ProjectReference Include="..\SYC.SIOT.Client.Http\SYC.SIOT.Client.Http.csproj" />
+    <ProjectReference Include="..\CMS.Unit.RuntimeValue\CMS.Unit.RuntimeValue.csproj" />
+    <Reference Include="MiniExcel">
+      <HintPath>..\..\CMS Editor 25H2\host\MiniExcel.dll</HintPath>
+    </Reference>
+    <Reference Include="Mapster">
+      <HintPath>..\..\CMS Editor 25H2\host\Mapster.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Linq.Dynamic.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\System.Linq.Dynamic.Core.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\SYC.FastBIRe\SYC.FastBIRe.csproj" />
+    <Reference Include="DynamicExpresso.Core">
+      <HintPath>..\..\CMS Editor 25H2\host\DynamicExpresso.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

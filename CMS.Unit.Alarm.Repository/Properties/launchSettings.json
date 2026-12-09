@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "CMS.Unit.Alarm.Repository": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:62891;http://localhost:62981"
+    }
+  }
+}

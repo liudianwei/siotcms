@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="CMS.Supervisor.Views.Windows.ProjectManager" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:CMS.Supervisor.Views.Windows" xmlns:dlang="clr-namespace:CMS.Supervisor" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:lang="https://github.com/Cricle/Ao.Lang" xmlns:me="clr-namespace:CMS.Supervisor" Foreground="{DynamicResource TextFillColorPrimaryBrush}" AllowsTransparency="True" WindowStyle="None" Height="300" Width="631" MinHeight="0" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" BorderThickness="0" Background="#2E2E2E" PreviewMouseDown="Window_PreviewMouseDown">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <Grid Background="#202020" VerticalAlignment="Center">
+      <TextBlock FontWeight="Regular" Padding="10" HorizontalAlignment="Center">
+        <TextBlock.Text>
+          <wpf:Lang xmlns:wpf="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Project:ProjectManager:Title" />
+        </TextBlock.Text>
+      </TextBlock>
+      <controls:Button Style="{StaticResource Empty_Button}" HorizontalAlignment="Right" Control.Background="#00FFFFFF" Control.BorderThickness="0" Margin="0,0,5,0" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" Click="Button_Click">
+        <Image Source="/Resources/Images/close.png" Width="16" Height="16" />
+      </controls:Button>
+    </Grid>
+    <Grid Row="1" Margin="20">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <StackPanel Orientation="Horizontal">
+        <wui:Button Name="BtnBackup" Control.Padding="30,6" Click="BackupClick" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+          <ContentControl.Content>
+            <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Project:ProjectManager:Backup" />
+          </ContentControl.Content>
+        </wui:Button>
+        <wui:Button Name="BtnRestore" Control.Padding="30,6" Margin="5,0,0,0" Click="RestoreClick" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+          <ContentControl.Content>
+            <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Project:ProjectManager:Restore" />
+          </ContentControl.Content>
+        </wui:Button>
+        <wui:Button Name="BtnClean" Control.Padding="30,6" Margin="5,0,0,0" Click="CleanClick" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+          <ContentControl.Content>
+            <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Project:ProjectManager:Clean" />
+          </ContentControl.Content>
+        </wui:Button>
+      </StackPanel>
+      <ScrollViewer Name="Sv" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" me:TouchHelper.TouchEnable="True" Grid.Row="1" PreviewMouseWheel="ScrollViewer_PreviewMouseWheel">
+        <controls:DataGrid xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" Name="Dg" DataGrid.AutoGenerateColumns="False" Margin="0,10,0,0" DataGrid.GridLinesVisibility="None" Control.BorderThickness="0" DataGrid.SelectionMode="Extended">
+          <DataGrid.ColumnHeaderStyle>
+            <Style TargetType="{x:Type DataGridColumnHeader}">
+              <Setter Property="Background" Value="#535353" />
+              <Setter Property="Padding" Value="13" />
+            </Style>
+          </DataGrid.ColumnHeaderStyle>
+          <DataGrid.CellStyle>
+            <Style BasedOn="{StaticResource DefaultDataGridCellStyle}" TargetType="{x:Type DataGridCell}">
+              <Setter Property="Margin" Value="10,10,0,10" />
+            </Style>
+          </DataGrid.CellStyle>
+          <DataGrid.Columns>
+            <DataGridCheckBoxColumn Width="45" Binding="{Binding IsActionSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+              <DataGridBoundColumn.ElementStyle>
+                <Style BasedOn="{StaticResource DefaultCheckBoxStyle}" TargetType="{x:Type CheckBox}">
+                  <Setter Property="BorderBrush" Value="#dcdfe6" />
+                </Style>
+              </DataGridBoundColumn.ElementStyle>
+            </DataGridCheckBoxColumn>
+            <DataGridTemplateColumn Width="*">
+              <DataGridColumn.Header>
+                <TextBlock>
+                  <TextBlock.Text>
+                    <Lang Key="Project:List:ProjectName" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </TextBlock.Text>
+                </TextBlock>
+              </DataGridColumn.Header>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <WrapPanel VerticalAlignment="Center" Orientation="Horizontal">
+                    <TextBlock TextWrapping="Wrap" VerticalAlignment="Center" Text="{Binding Info.Name}" />
+                    <Border Margin="8,0,0,0" BorderThickness="1" BorderBrush="#707070" Padding="10,4" Background="#555" Visibility="{Binding IsCurrentVisibility}">
+                      <TextBlock FontSize="14">
+                        <TextBlock.Text>
+                          <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Project:List:Current" />
+                        </TextBlock.Text>
+                      </TextBlock>
+                    </Border>
+                  </WrapPanel>
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Width="*">
+              <DataGridColumn.Header>
+                <TextBlock>
+                  <TextBlock.Text>
+                    <Lang Key="Project:List:ProjectId" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </TextBlock.Text>
+                </TextBlock>
+              </DataGridColumn.Header>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <TextBlock TextWrapping="Wrap" VerticalAlignment="Center" Text="{Binding Info.Id}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn Width="*">
+              <DataGridColumn.Header>
+                <TextBlock>
+                  <TextBlock.Text>
+                    <Lang Key="Project:ProjectManager:UsedStorage" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </TextBlock.Text>
+                </TextBlock>
+              </DataGridColumn.Header>
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <TextBlock TextWrapping="Wrap" VerticalAlignment="Center" Text="{Binding ProjectUsed}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+          </DataGrid.Columns>
+          <!--Unknown connection ID: 7-->
+        </controls:DataGrid>
+      </ScrollViewer>
+    </Grid>
+    <controls:ProgressRing xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" Name="ProcRing" IsIndeterminate="True" UIElement.Visibility="Collapsed" Grid.RowSpan="2">
+      <!--Unknown connection ID: 8-->
+    </controls:ProgressRing>
+  </Grid>
+</Window>

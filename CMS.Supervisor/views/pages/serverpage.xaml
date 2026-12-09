@@ -1,0 +1,414 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui:UiPage x:Class="CMS.Supervisor.Views.Pages.ServerPage" xmlns:behaviors="clr-namespace:Microsoft.Xaml.Behaviors;assembly=Microsoft.Xaml.Behaviors" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:app="clr-namespace:CMS.Supervisor" xmlns:local="clr-namespace:CMS.Supervisor.Views.Pages" xmlns:converters="clr-namespace:CMS.Supervisor.Views.Converters" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:i="http://schemas.microsoft.com/xaml/behaviors" xmlns:lang="https://github.com/Cricle/Ao.Lang" xmlns:me="clr-namespace:CMS.Supervisor" Page.Title="ServerPage" Page.Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <converters:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
+      <converters:EnumToVisibilityConverter x:Key="EnumToVisibilityConverter" />
+      <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
+      <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+      <converters:EnumsToVisibilityConverter x:Key="EnumsToVisibilityConverter" />
+      <me:FeatureFlagManager x:Key="FeatureFlagManager" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <ScrollViewer me:TouchHelper.TouchEnable="True">
+    <VirtualizingStackPanel Margin="30,0,30,18" IsVirtualizing="True" VirtualizationMode="Recycling">
+      <TextBlock Margin="0,8,0,0" FontSize="16">
+        <TextBlock.Text>
+          <wpf:Lang xmlns:wpf="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Server:Program" />
+        </TextBlock.Text>
+      </TextBlock>
+      <TextBlock Margin="0,8,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+        <TextBlock.Text>
+          <Lang Key="Server:ProgramIntro" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+        </TextBlock.Text>
+      </TextBlock>
+      <controls:CardExpander Margin="0,8,0,0" Expander.IsExpanded="True" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+        <HeaderedContentControl.Header>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock FontSize="15" Grid.Column="0" VerticalAlignment="Center">
+              <TextBlock.Text>
+                <Lang Key="Server:Status:Intro" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </TextBlock.Text>
+            </TextBlock>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+              <controls:Button Margin="0,0,16,0" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" Appearance="Success" Control.Padding="30,6" ButtonBase.Command="{Binding ViewModel.StartCommand}" UIElement.IsEnabled="{Binding ViewModel.IsServerStarted, Converter={StaticResource BooleanReverseConverter}}">
+                <ContentControl.Content>
+                  <Lang Key="App:Start" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </ContentControl.Content>
+              </controls:Button>
+              <controls:Button Margin="0,0,16,0" Appearance="Danger" Control.Padding="30,6" ButtonBase.Command="{Binding ViewModel.StopCommand}" UIElement.IsEnabled="{Binding ViewModel.IsServerStarted}">
+                <ContentControl.Content>
+                  <Lang Key="App:Stop" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </ContentControl.Content>
+              </controls:Button>
+              <controls:Button Margin="0,0,16,0" Appearance="Caution" Control.Padding="30,6" ButtonBase.Command="{Binding ViewModel.RestartCommand}" UIElement.IsEnabled="{Binding ViewModel.IsServerStarted}">
+                <ContentControl.Content>
+                  <Lang Key="App:Restart" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </ContentControl.Content>
+              </controls:Button>
+            </StackPanel>
+          </Grid>
+        </HeaderedContentControl.Header>
+        <StackPanel>
+          <ItemsControl Name="itemsControl" ItemsSource="{Binding ViewModel.ProcessStatuses}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <UniformGrid Columns="4" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <controls:CardAction Margin="5" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" IsChevronVisible="False">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="auto" />
+                      <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" FontSize="15" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" ToolTip="{Binding Message, UpdateSourceTrigger=PropertyChanged}" />
+                    <controls:SymbolIcon Grid.Column="1" Symbol="SubtractCircle24" Control.FontSize="24" HorizontalAlignment="Right" UIElement.Visibility="{Binding State, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Stopped}" />
+                    <controls:SymbolIcon Grid.Column="1" Symbol="ArrowSyncCircle24" Control.Foreground="#FF4CAF50" Control.FontSize="24" HorizontalAlignment="Right" UIElement.RenderTransformOrigin="0.5,0.5" UIElement.Visibility="{Binding State, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Waiting}">
+                      <UIElement.RenderTransform>
+                        <RotateTransform />
+                      </UIElement.RenderTransform>
+                      <FrameworkElement.Triggers>
+                        <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+                          <BeginStoryboard>
+                            <Storyboard>
+                              <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" From="0" To="360" Duration="0:0:2" RepeatBehavior="Forever" />
+                            </Storyboard>
+                          </BeginStoryboard>
+                        </EventTrigger>
+                      </FrameworkElement.Triggers>
+                    </controls:SymbolIcon>
+                    <controls:SymbolIcon Grid.Column="1" Symbol="CheckmarkCircle24" Control.Foreground="#FF4CAF50" Control.FontSize="24" HorizontalAlignment="Right" UIElement.Visibility="{Binding State, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Started}" />
+                    <controls:SymbolIcon Grid.Column="1" Symbol="ErrorCircle24" Control.Foreground="#FFF44336" Control.FontSize="24" HorizontalAlignment="Right" UIElement.Visibility="{Binding State, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Exited}" />
+                  </Grid>
+                </controls:CardAction>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+            <!--Unknown connection ID: 2-->
+          </ItemsControl>
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" FontSize="15" VerticalAlignment="Center" Margin="0,15,0,0">
+              <TextBlock.Text>
+                <Lang Key="Server:MainInfo:RunningStatus" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </TextBlock.Text>
+            </TextBlock>
+            <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,15,0,0" Text="{Binding ViewModel.RunningStatus, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Grid.Row="1" Grid.Column="0" FontSize="15" VerticalAlignment="Center" Margin="0,15,0,0">
+              <TextBlock.Text>
+                <Lang Key="Server:MainInfo:RunningTimeSpan" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </TextBlock.Text>
+            </TextBlock>
+            <TextBlock Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,15,0,0" Text="{Binding ViewModel.RunningTimeSpan, UpdateSourceTrigger=PropertyChanged}" />
+            <Grid Row="2" Column="0" ColumnSpan="2">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Row="0" Grid.Column="0" FontSize="15" VerticalAlignment="Center" Margin="0,15,0,0">
+                <TextBlock.Text>
+                  <Lang Key="Server:MainInfo:RunningMaintenance:Title" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <controls:CardAction Margin="0,5" IsChevronVisible="False" Grid.Row="1" Grid.Column="0">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Row="1" Grid.Column="0" FontSize="15" VerticalAlignment="Center">
+                    <TextBlock.Text>
+                      <Lang Key="Server:MainInfo:RunningMaintenance:DesktopClientCache" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                    </TextBlock.Text>
+                  </TextBlock>
+                  <TextBlock Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Margin="10,2,0,0">
+                    <FrameworkElement.ToolTip>
+                      <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Server:MainInfo:RunningMaintenance:DesktopClientCacheToolTip" />
+                    </FrameworkElement.ToolTip>
+                    <Image Source="/Resources/Images/help.png" Width="18" Stretch="Fill" />
+                  </TextBlock>
+                  <controls:Button HorizontalAlignment="Right" Grid.Row="1" Grid.Column="2" Appearance="Secondary" ButtonBase.Command="{Binding ViewModel.ClearCacheCommand}">
+                    <ContentControl.Content>
+                      <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Server:MainInfo:RunningMaintenance:ClearCache" />
+                    </ContentControl.Content>
+                  </controls:Button>
+                </Grid>
+              </controls:CardAction>
+            </Grid>
+          </Grid>
+        </StackPanel>
+      </controls:CardExpander>
+      <TextBlock FontSize="16" Margin="0,24,0,0">
+        <TextBlock.Text>
+          <Lang Key="Server:Settings" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+        </TextBlock.Text>
+      </TextBlock>
+      <TextBlock Margin="0,8,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+        <TextBlock.Text>
+          <Lang Key="Server:SettingsIntro" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+        </TextBlock.Text>
+      </TextBlock>
+      <wui:CardExpander Margin="0,8,0,0" Expander.IsExpanded="False" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+        <HeaderedContentControl.Header>
+          <Grid IsEnabled="{Binding ViewModel.IsServerStarted, Converter={StaticResource BooleanReverseConverter}}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock FontSize="15" Grid.Column="0" VerticalAlignment="Center">
+              <TextBlock.Text>
+                <Lang Key="Server:Main:Intro" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </TextBlock.Text>
+            </TextBlock>
+            <wui:Button Margin="0,0,16,0" Appearance="Secondary" Width="90" Control.Padding="0,6" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" ButtonBase.Command="{Binding ViewModel.BaseSettingApplyCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+              <ContentControl.Content>
+                <Lang Key="App:Apply" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </ContentControl.Content>
+            </wui:Button>
+            <wui:Button Margin="0,0,120,0" Appearance="Secondary" Width="90" Control.Padding="0,6" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" ButtonBase.Command="{Binding ViewModel.BaseSettingTestCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+              <ContentControl.Content>
+                <Lang Key="App:Test" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </ContentControl.Content>
+            </wui:Button>
+          </Grid>
+        </HeaderedContentControl.Header>
+        <Grid IsEnabled="{Binding ViewModel.IsServerStarted, Converter={StaticResource BooleanReverseConverter}}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="3*" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" FontSize="15">
+            <TextBlock.Text>
+              <Lang Key="Server:Main:Port" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+            </TextBlock.Text>
+          </TextBlock>
+          <controls:NumberBox Grid.Row="0" Grid.Column="1" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" Minimum="0" Maximum="65535" MaxDecimalPlaces="0" SmallChange="1" LargeChange="100" SpinButtonPlacementMode="Hidden" Value="{Binding ViewModel.Port, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
+          <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,8,0,0" VerticalAlignment="Center" FontSize="15">
+            <TextBlock.Text>
+              <Lang Key="Server:Main:HttpsEnabled" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+            </TextBlock.Text>
+          </TextBlock>
+          <controls:ToggleSwitch Grid.Row="1" Grid.Column="1" Margin="0,8,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" ToggleButton.IsChecked="{Binding ViewModel.HttpsEnabled}" />
+          <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,8,0,0" VerticalAlignment="Center" FontSize="15">
+            <TextBlock.Text>
+              <Lang Key="Server:Main:HttpsPort" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+            </TextBlock.Text>
+          </TextBlock>
+          <wui:NumberBox Grid.Row="2" Grid.Column="1" Margin="0,8,0,0" Minimum="0" Maximum="65535" MaxDecimalPlaces="0" SmallChange="1" LargeChange="100" SpinButtonPlacementMode="Hidden" Value="{Binding ViewModel.HttpsPort, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" />
+          <TextBlock Grid.Row="3" Grid.Column="0" Margin="0,8,0,0" VerticalAlignment="Center" FontSize="15">
+            <TextBlock.Text>
+              <Lang Key="Server:Main:Console" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+            </TextBlock.Text>
+          </TextBlock>
+          <wui:ToggleSwitch Grid.Row="3" Grid.Column="1" Margin="0,8,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" ToggleButton.IsChecked="{Binding ViewModel.ShowConsole}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" />
+        </Grid>
+      </wui:CardExpander>
+      <wui:CardExpander Margin="0,8,0,0" Expander.IsExpanded="False" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+        <HeaderedContentControl.Header>
+          <Grid IsEnabled="{Binding ViewModel.IsServerStarted, Converter={StaticResource BooleanReverseConverter}}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock FontSize="15" Grid.Column="0" VerticalAlignment="Center">
+              <TextBlock.Text>
+                <Lang Key="Server:Database:Intro" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </TextBlock.Text>
+            </TextBlock>
+            <wui:Button Margin="0,0,16,0" Appearance="Secondary" Width="90" Control.Padding="0,6" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" ButtonBase.Command="{Binding ViewModel.DatabaseSettingApplyCommand}" ButtonBase.CommandParameter="{Binding ElementName=DbPassword}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+              <ContentControl.Content>
+                <Lang Key="App:Apply" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </ContentControl.Content>
+            </wui:Button>
+            <wui:Button Margin="0,0,120,0" Appearance="Secondary" Width="90" Control.Padding="0,6" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" ButtonBase.Command="{Binding ViewModel.DatabaseSettingTestCommand}" ButtonBase.CommandParameter="{Binding ElementName=DbPassword}" UIElement.Visibility="{Binding ViewModel.DbAppliedConfig.Type, Converter={StaticResource EnumsToVisibilityConverter}, ConverterParameter=BuiltInMySQL|CustomDatabase}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+              <ContentControl.Content>
+                <Lang Key="App:Test" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+              </ContentControl.Content>
+            </wui:Button>
+          </Grid>
+        </HeaderedContentControl.Header>
+        <Grid IsEnabled="{Binding ViewModel.IsServerStarted, Converter={StaticResource BooleanReverseConverter}}" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Grid Row="0">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock FontSize="15" Margin="0,0,20,0" VerticalAlignment="Center">
+                <TextBlock.Text>
+                  <Lang Key="Server:Database:AppliedType" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <ComboBox Grid.Column="1" Width="300" SelectedValuePath="Item1" DisplayMemberPath="Item2" ItemsSource="{Binding ViewModel.AppliedTypes}" SelectedValue="{Binding ViewModel.DbAppliedConfig.Type}" />
+            </Grid>
+          </Grid>
+          <Grid Row="1" Margin="20,20,20,0">
+            <Grid Visibility="{Binding ViewModel.DbAppliedConfig.Type, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=BuiltInLightWeightDatabase}">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="auto" />
+                <RowDefinition Height="auto" />
+              </Grid.RowDefinitions>
+              <TextBlock Grid.Row="0" FontSize="15" Margin="20,50,20,0" HorizontalAlignment="Center">
+                <TextBlock.Text>
+                  <Lang Key="Server:Database:BuiltInLightWeightDatabaseDescription1" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <TextBlock Grid.Row="1" FontSize="15" Margin="20,20,20,50" HorizontalAlignment="Center">
+                <TextBlock.Text>
+                  <Lang Key="Server:Database:BuiltInLightWeightDatabaseDescription2" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+            </Grid>
+            <Grid Visibility="{Binding ViewModel.DbAppliedConfig.Type, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=BuiltInMySQL}" IsEnabled="{Binding ViewModel.DbAppliedConfig.MySqlInstallConfig.HadInstalled, Converter={StaticResource BooleanReverseConverter}}">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="3*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,8,0,0" VerticalAlignment="Center" FontSize="15">
+                <TextBlock.Text>
+                  <Lang Key="Server:Database:InstallPath" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <Grid Row="0" Column="1" Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.ColumnSpan="2" Text="{Binding ViewModel.DbAppliedConfig.MySqlInstallConfig.Path}" />
+                <wui:Button Grid.Column="1" Appearance="Secondary" Margin="0,0,1,0" HorizontalAlignment="Right" ButtonBase.Command="{Binding ViewModel.PathModifyCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+                  <ContentControl.Content>
+                    <Lang Key="App:Modify" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </ContentControl.Content>
+                </wui:Button>
+              </Grid>
+              <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,8,0,0" VerticalAlignment="Center" FontSize="15">
+                <TextBlock.Text>
+                  <Lang Key="Server:Database:InstallPort" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <wui:NumberBox Grid.Row="1" Grid.Column="1" Margin="0,8,0,0" Minimum="0" Maximum="65535" MaxDecimalPlaces="0" SmallChange="1" LargeChange="100" SpinButtonPlacementMode="Hidden" Value="{Binding ViewModel.DbAppliedConfig.MySqlInstallConfig.Port, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" />
+              <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,8,0,0" VerticalAlignment="Center" FontSize="15">
+                <TextBlock.Text>
+                  <Lang Key="Server:Database:DefaultUser" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <controls:TextBox Grid.Row="2" Grid.Column="1" Margin="0,8,0,0" UIElement.IsEnabled="False" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" TextBox.Text="{Binding ViewModel.DbAppliedConfig.MySqlInstallConfig.DefaultUser}" />
+              <TextBlock Grid.Row="3" Grid.Column="0" Margin="0,8,0,0" VerticalAlignment="Center" FontSize="15">
+                <TextBlock.Text>
+                  <Lang Key="Server:Database:DefaultPassWord" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <controls:PasswordBox Name="DefaultDbPassword" Grid.Row="3" Grid.Column="1" Margin="0,8,0,0" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" PasswordChar="*" TextBox.Text="{Binding ViewModel.DbAppliedConfig.MySqlInstallConfig.DefaultPassword}">
+                <!--Unknown connection ID: 3-->
+              </controls:PasswordBox>
+              <Grid Row="4" Margin="0,20,0,10" ColumnSpan="2" Visibility="{Binding ViewModel.DbAppliedConfig.MySqlInstallConfig.HadInstalled, Converter={StaticResource NotBooleanToVisibilityConverter}}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <TextBlock FontSize="15" HorizontalAlignment="Right">
+                  <TextBlock.Text>
+                    <Lang Key="Server:Database:NotInstallDB" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </TextBlock.Text>
+                </TextBlock>
+                <wui:Button Grid.Column="1" Control.FontSize="15" HorizontalAlignment="Left" VerticalAlignment="Center" Control.Foreground="#FF6495ED" Appearance="Transparent" Control.BorderThickness="0" Margin="0" Control.Padding="0" FrameworkElement.Cursor="Hand" ButtonBase.Command="{Binding ViewModel.InstallNowCommand}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+                  <ContentControl.Content>
+                    <Lang Key="Server:Database:InstallNow" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                  </ContentControl.Content>
+                </wui:Button>
+              </Grid>
+            </Grid>
+            <Grid Visibility="{Binding ViewModel.DbAppliedConfig.Type, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=CustomDatabase}">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="3*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" FontSize="15">
+                <TextBlock.Text>
+                  <Lang Key="Server:Database:Type" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <ComboBox Grid.Row="0" Grid.Column="1" SelectedValuePath="Item1" DisplayMemberPath="Item2" SelectedValue="{Binding ViewModel.DbAppliedConfig.DbConfig.Type}" ItemsSource="{Binding ViewModel.DbTypes}">
+                <behaviors:Interaction.Triggers>
+                  <behaviors:EventTrigger EventName="SelectionChanged">
+                    <behaviors:InvokeCommandAction Command="{Binding ViewModel.ChangeDatabaseTypeCommand}" />
+                  </behaviors:EventTrigger>
+                </behaviors:Interaction.Triggers>
+              </ComboBox>
+              <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,8,0,0" VerticalAlignment="Center" FontSize="15">
+                <TextBlock.Text>
+                  <Lang Key="Server:Database:Host" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <wui:TextBox Grid.Row="1" Grid.Column="1" Margin="0,8,0,0" TextBox.Text="{Binding ViewModel.DbAppliedConfig.DbConfig.Host}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" />
+              <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,8,0,0" VerticalAlignment="Center" FontSize="15">
+                <TextBlock.Text>
+                  <Lang Key="Server:Database:Port" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <wui:NumberBox Grid.Row="2" Grid.Column="1" Margin="0,8,0,0" Minimum="0" Maximum="65535" MaxDecimalPlaces="0" SmallChange="1" LargeChange="100" SpinButtonPlacementMode="Hidden" Value="{Binding ViewModel.DbAppliedConfig.DbConfig.Port, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" />
+              <TextBlock Grid.Row="3" Grid.Column="0" Margin="0,8,0,0" VerticalAlignment="Center" FontSize="15">
+                <TextBlock.Text>
+                  <Lang Key="Server:Database:User" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <wui:TextBox Grid.Row="3" Grid.Column="1" Margin="0,8,0,0" TextBox.Text="{Binding ViewModel.DbAppliedConfig.DbConfig.User}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" />
+              <TextBlock Grid.Row="4" Grid.Column="0" Margin="0,8,0,0" VerticalAlignment="Center" FontSize="15">
+                <TextBlock.Text>
+                  <Lang Key="Server:Database:Password" xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" />
+                </TextBlock.Text>
+              </TextBlock>
+              <wui:PasswordBox Name="DbPassword" Grid.Row="4" Grid.Column="1" Margin="0,8,0,0" PasswordChar="*" TextBox.Text="{Binding ViewModel.DbAppliedConfig.DbConfig.Password}" xmlns:wui="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui">
+                <!--Unknown connection ID: 4-->
+              </wui:PasswordBox>
+            </Grid>
+          </Grid>
+        </Grid>
+      </wui:CardExpander>
+    </VirtualizingStackPanel>
+  </ScrollViewer>
+  <!--Unknown connection ID: 1-->
+</ui:UiPage>

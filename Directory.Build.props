@@ -1,0 +1,32 @@
+<Project>
+  <PropertyGroup>
+    <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
+    <NoWarn>$(NoWarn);CS8632;MSB3277;NETSDK1138</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'Syc.ScriptExecuter'">
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Primitives" Version="9.0.0" />
+    <PackageReference Include="System.IO.Pipelines" Version="7.0.0" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <Reference Include="Microsoft.EntityFrameworkCore">
+      <HintPath>$(MSBuildThisFileDirectory)..\CMS Editor 25H2\host\Microsoft.EntityFrameworkCore.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore">
+      <HintPath>$(MSBuildThisFileDirectory)..\CMS Editor 25H2\host\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll</HintPath>
+    </Reference>
+    <Reference Include="Autofac">
+      <HintPath>$(MSBuildThisFileDirectory)..\CMS Editor 25H2\host\Autofac.dll</HintPath>
+    </Reference>
+    <Reference Include="Ao.Stock">
+      <HintPath>$(MSBuildThisFileDirectory)..\CMS Editor 25H2\host\Ao.Stock.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXml4Net">
+      <HintPath>$(MSBuildThisFileDirectory)..\CMS Editor 25H2\host\NPOI.OpenXml4Net.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

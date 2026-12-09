@@ -1,0 +1,268 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui:UiWindow x:Class="CMS.Supervisor.Views.Windows.MultiScreenView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:CMS.Supervisor.Views.Windows" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:sp="clr-namespace:CMS.Supervisor" xmlns:lang="https://github.com/Cricle/Ao.Lang" xmlns:vm="clr-namespace:CMS.Supervisor.ViewModels" Control.Background="#171A1F" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" controls:UiWindow.ExtendsContentIntoTitleBar="True" controls:UiWindow.WindowBackdropType="Mica" controls:UiWindow.WindowCornerPreference="Round" Window.SizeToContent="Height" Window.WindowStartupLocation="CenterScreen" Control.Foreground="{DynamicResource TextFillColorPrimaryBrush}" Height="550" Width="800" Window.ResizeMode="NoResize">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <vm:ScreenTypeBoolConverter x:Key="OnlyMainConverter" Type="OnlyMain" />
+      <vm:ScreenTypeBoolConverter x:Key="DIYConverter" Type="DIY" />
+      <vm:ScreenTypeBoolConverter x:Key="FullExtConverter" Type="FullExt" />
+      <DataTemplate x:Key="ContentTypesTemplate">
+        <TextBlock Padding="10,0" TextAlignment="Center" Text="{Binding LangBox.Value}" />
+      </DataTemplate>
+      <DataTemplate x:Key="ContentTypesTemplate1">
+        <TextBlock Padding="8,0" TextAlignment="Center" Text="{Binding LangBox.Value}" />
+      </DataTemplate>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource ControlFillColorDefaultBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="auto" />
+      <RowDefinition />
+      <RowDefinition Height="auto" />
+    </Grid.RowDefinitions>
+    <controls:TitleBar Control.FontSize="15" Grid.Row="0" ForceShutdown="False" MinimizeToTray="False" ShowHelp="False" ShowMaximize="False" ShowMinimize="False" UseSnapLayout="False">
+      <controls:TitleBar.Title>
+        <wpf:Lang xmlns:wpf="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="MultiScreen:Title" />
+      </controls:TitleBar.Title>
+      <Control.Background>
+        <markup:ThemeResourceExtension xmlns:markup="clr-namespace:Wpf.Ui.Markup;assembly=Wpf.Ui" ResourceKey="ApplicationBackgroundBrush" />
+      </Control.Background>
+      <!--Unknown connection ID: 1-->
+    </controls:TitleBar>
+    <StackPanel Orientation="Vertical" Grid.Row="1" Margin="50,10">
+      <Grid>
+        <FrameworkElement.Resources>
+          <ResourceDictionary>
+            <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}">
+              <Setter Property="FontSize" Value="13" />
+              <Setter Property="FontWeight" Value="Medium" />
+              <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+          </ResourceDictionary>
+        </FrameworkElement.Resources>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Vertical">
+          <Border Background="#111111" Margin="0,0,0,16" Padding="20" CornerRadius="6">
+            <Grid>
+              <RadioButton GroupName="display" CommandParameter="{x:Static vm:MulityScreenTypes.OnlyMain}" IsChecked="{Binding ViewModel.ScreenType, Converter={StaticResource OnlyMainConverter}, Mode=OneWay}" Command="{Binding ViewModel.SetTypeCommand}">
+                <ContentControl.Content>
+                  <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="MultiScreen:OnlyMainScreen" />
+                </ContentControl.Content>
+              </RadioButton>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <TextBlock Grid.Column="1" Margin="0,0,28,0">
+                  <Run>
+                    <Run.Text>
+                      <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="MultiScreen:Content" />
+                    </Run.Text>
+                  </Run>
+                </TextBlock>
+                <ComboBox Grid.Column="2" ItemTemplate="{StaticResource ContentTypesTemplate}" SelectedValue="0" Width="120" SelectedItem="{Binding ViewModel.MainContentType}" ItemsSource="{Binding ViewModel.ContentTypeSelects}" />
+              </StackPanel>
+            </Grid>
+          </Border>
+          <Border Background="#111111" Margin="0,0,0,16" Padding="20" CornerRadius="6">
+            <Grid>
+              <RadioButton GroupName="display" CommandParameter="{x:Static vm:MulityScreenTypes.FullExt}" IsChecked="{Binding ViewModel.ScreenType, Converter={StaticResource FullExtConverter}, Mode=OneWay}" Command="{Binding ViewModel.SetTypeCommand}">
+                <ContentControl.Content>
+                  <TextBlock TextWrapping="Wrap">
+                    <TextBlock.Text>
+                      <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="MultiScreen:FullExt" />
+                    </TextBlock.Text>
+                  </TextBlock>
+                </ContentControl.Content>
+              </RadioButton>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <TextBlock Margin="0,0,28,0">
+                  <Run>
+                    <Run.Text>
+                      <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="MultiScreen:Content" />
+                    </Run.Text>
+                  </Run>
+                </TextBlock>
+                <ComboBox Grid.Column="2" Grid.Row="1" ItemTemplate="{StaticResource ContentTypesTemplate}" SelectedValue="0" Width="120" SelectedItem="{Binding ViewModel.DiyContentType}" ItemsSource="{Binding ViewModel.ContentTypeSelects}" />
+              </StackPanel>
+            </Grid>
+          </Border>
+        </StackPanel>
+      </Grid>
+      <Border Background="#111111" BorderThickness="0" Margin="0,0,0,16" Padding="20" CornerRadius="6">
+        <StackPanel Orientation="Vertical">
+          <Grid>
+            <RadioButton Grid.Row="2" GroupName="display" CommandParameter="{x:Static vm:MulityScreenTypes.DIY}" Margin="0,0,0,10" IsChecked="{Binding ViewModel.ScreenType, Converter={StaticResource DIYConverter}, Mode=OneWay}" Command="{Binding ViewModel.SetTypeCommand}">
+              <ContentControl.Content>
+                <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="MultiScreen:DIY" />
+              </ContentControl.Content>
+            </RadioButton>
+            <controls:Button HorizontalAlignment="Right" Control.Foreground="#FFFFFFFF" Control.Padding="27,3" Control.Background="#3D6EFF" VerticalAlignment="Center" ButtonBase.Command="{Binding ViewModel.ScreenIdentityCommand}">
+              <ContentControl.Content>
+                <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="MultiScreen:ScreenIdentity" />
+              </ContentControl.Content>
+            </controls:Button>
+          </Grid>
+          <controls:DataGrid ScrollViewer.VerticalScrollBarVisibility="Auto" DataGrid.AutoGenerateColumns="False" Height="300" Control.Background="#00FFFFFF" Control.BorderThickness="0" DataGrid.GridLinesVisibility="None" ItemsControl.ItemsSource="{Binding ViewModel.DIYItems}" Selector.SelectedItem="{Binding ViewModel.SelectedItem, Mode=TwoWay}">
+            <FrameworkElement.Resources>
+              <ResourceDictionary>
+                <Style x:Key="{x:Type DataGridColumnHeader}" TargetType="{x:Type DataGridColumnHeader}">
+                  <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                  <Setter Property="VerticalContentAlignment" Value="Center" />
+                  <Setter Property="Padding" Value="5 0" />
+                  <Setter Property="Background" Value="#383B444F" />
+                  <Setter Property="BorderThickness" Value="0" />
+                  <Setter Property="BorderBrush" Value="#555555" />
+                  <Setter Property="FontSize" Value="16" />
+                  <Setter Property="Padding" Value="10" />
+                </Style>
+              </ResourceDictionary>
+            </FrameworkElement.Resources>
+            <DataGrid.CellStyle>
+              <Style TargetType="{x:Type DataGridCell}">
+                <Setter Property="Margin" Value="0,10,0,0" />
+                <Setter Property="Background" Value="#191919" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="0" />
+              </Style>
+            </DataGrid.CellStyle>
+            <DataGrid.RowHeaderStyle>
+              <Style TargetType="{x:Type DataGridRowHeader}">
+                <Setter Property="Background" Value="#00FFFFFF" />
+                <Setter Property="BorderBrush" Value="#00FFFFFF" />
+                <Setter Property="BorderThickness" Value="0" />
+              </Style>
+            </DataGrid.RowHeaderStyle>
+            <DataGrid.RowStyle>
+              <Style TargetType="{x:Type DataGridRow}">
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="10" />
+              </Style>
+            </DataGrid.RowStyle>
+            <DataGrid.Columns>
+              <DataGridTemplateColumn Width="*">
+                <DataGridColumn.Header>
+                  <Grid>
+                    <TextBlock>
+                      <TextBlock.Text>
+                        <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="MultiScreen:Screen" />
+                      </TextBlock.Text>
+                    </TextBlock>
+                    <Border BorderBrush="#373737" BorderThickness="1" HorizontalAlignment="Right" />
+                  </Grid>
+                </DataGridColumn.Header>
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <Border Margin="8,0,6,0" Background="#2B2B2B" BorderThickness="0" CornerRadius="90" Width="24" Height="24">
+                        <ComboBox BorderThickness="0" Padding="6" Style="{StaticResource RadionComboBoxStyle}" IsTabStop="False" ItemsSource="{Binding Views}" Foreground="{x:Null}" Background="{x:Null}" IsDropDownOpen="{Binding ComboxOpen, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FocusVisualStyle="{x:Null}" SelectedItem="{Binding SelectedView, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                              <Button Style="{StaticResource Empty_Button}" Padding="0" Background="#00FFFFFF" BorderThickness="0" Foreground="#FFFFFFFF" Content="{Binding Id}" CommandParameter="{Binding}" Command="{Binding SelectItemCommand}" />
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ComboBox>
+                      </Border>
+                      <ScrollViewer HorizontalScrollBarVisibility="Auto" Width="240" HorizontalAlignment="Left" Grid.Column="1" Background="{x:Null}">
+                        <ItemsControl Margin="0,0,20,0" Background="{x:Null}" ItemsSource="{Binding SelectViews}">
+                          <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                              <StackPanel Orientation="Horizontal" Background="{x:Null}" />
+                            </ItemsPanelTemplate>
+                          </ItemsControl.ItemsPanel>
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                              <Button Margin="3,0,0,0" Command="{Binding DeleteCommand}">
+                                <StackPanel Orientation="Horizontal">
+                                  <TextBlock Margin="0,0,10,0" Text="{Binding Id}" />
+                                  <Image Source="/Resources/Images/close.png" Width="8" />
+                                </StackPanel>
+                              </Button>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </ScrollViewer>
+                    </Grid>
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Width="*">
+                <DataGridColumn.Header>
+                  <Grid>
+                    <TextBlock VerticalAlignment="Center">
+                      <TextBlock.Text>
+                        <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="MultiScreen:DisplayView" />
+                      </TextBlock.Text>
+                    </TextBlock>
+                    <Border BorderBrush="#373737" BorderThickness="1" HorizontalAlignment="Right" />
+                  </Grid>
+                </DataGridColumn.Header>
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <Button Style="{StaticResource Empty_Button}" Background="#00FFFFFF" Foreground="#FFFFFFFF" BorderThickness="0" HorizontalContentAlignment="Left" Margin="10,0,0,0" Command="{Binding SelectCommand}">
+                      <TextBlock DataContext="{Binding Node}" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+                    </Button>
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Width="1.21*">
+                <DataGridColumn.Header>
+                  <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="MultiScreen:Suit" />
+                </DataGridColumn.Header>
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="8,0,0,0">
+                      <Border Background="#2A2A2A" Margin="0,4,10,4" CornerRadius="20" BorderThickness="2">
+                        <Border.BorderBrush>
+                          <DrawingBrush Viewport="0,0,8,8" ViewportUnits="Absolute" TileMode="Tile">
+                            <DrawingBrush.Drawing>
+                              <DrawingGroup>
+                                <GeometryDrawing Brush="#515151">
+                                  <GeometryDrawing.Geometry>
+                                    <GeometryGroup>
+                                      <RectangleGeometry Rect="0,0,50,50" />
+                                      <RectangleGeometry Rect="50,50,50,50" />
+                                    </GeometryGroup>
+                                  </GeometryDrawing.Geometry>
+                                </GeometryDrawing>
+                              </DrawingGroup>
+                            </DrawingBrush.Drawing>
+                          </DrawingBrush>
+                        </Border.BorderBrush>
+                        <ComboBox ItemTemplate="{StaticResource ContentTypesTemplate1}" SelectedValue="0" Style="{StaticResource RadionUpComboBoxStyle}" Width="90" Background="#00FFFFFF" BorderThickness="0" HorizontalContentAlignment="Center" IsTabStop="False" SelectedItem="{Binding SelectedContentType, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" ItemsSource="{Binding ContentTypeSelects}" FocusVisualStyle="{x:Null}" />
+                      </Border>
+                      <Border BorderBrush="#646465" BorderThickness="2" Padding="2" CornerRadius="180" Width="16" Height="16">
+                        <Button Style="{StaticResource Empty_Button}" Background="#00FFFFFF" BorderThickness="0" Command="{Binding DeleteCommand}">
+                          <Image Source="/Resources/Images/close-noborder.png" Width="16" />
+                        </Button>
+                      </Border>
+                    </StackPanel>
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+            </DataGrid.Columns>
+          </controls:DataGrid>
+          <controls:Button Style="{StaticResource Empty_Button}" HorizontalAlignment="Left" Control.Background="#00FFFFFF" Control.BorderThickness="0" ButtonBase.Command="{Binding ViewModel.AddDIYCommand}">
+            <Image Source="/Resources/Images/view_add.png" Width="16" Height="16" />
+          </controls:Button>
+        </StackPanel>
+      </Border>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+        <controls:Button Control.Padding="35,3" Margin="0,0,10,0">
+          <ContentControl.Content>
+            <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="MultiScreen:Cancel" />
+          </ContentControl.Content>
+          <!--Unknown connection ID: 2-->
+        </controls:Button>
+        <controls:Button Control.Background="#3D6EFF" Control.Padding="35,3" ButtonBase.Command="{Binding ViewModel.OkCommand}">
+          <ContentControl.Content>
+            <Lang xmlns="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="MultiScreen:Ok" />
+          </ContentControl.Content>
+        </controls:Button>
+      </StackPanel>
+    </StackPanel>
+  </Grid>
+</ui:UiWindow>

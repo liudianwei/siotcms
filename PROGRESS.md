@@ -1,0 +1,19 @@
+# CMS Editor 25H2 逆向还原进度表
+
+> 源码根目录：`f:\working\priv\syc\soft\impl\src\`
+> 后端总解决方案：[CMS.sln](file:///f:/working/priv/syc/soft/impl/src/CMS.sln)（**171** 个 `.csproj` 工程，已全量 `dotnet build` 通过、`0` 错误）
+
+## 一、已完成还原与编译验证
+- [x] **独立脚本执行器**：`Syc.ScriptExecuter`（含 3 份无损解码 `.proto` 契约、`dotnet build` 通过，实测可正常启动并监听 `:9898` gRPC 服务发现）
+- [x] **主宿主与核心/基础层**：`CMS.Host`（已从早期骨架对齐为完整 `host/CMS.Host.dll` 启动/CLI/OpenTelemetry/插件装配逻辑，移除 `SYC.Authorization` 直接依赖，关联 `appsettings.json`/`NLog.config`/`DataMap.json` 及 `HCNetSDKCom`/`Langs`/`Templates`/`Codes`/`Protocols`/`Prompts`/`CertificateStores` 运行时资源自动拷贝到输出目录，补齐 `Microsoft.Extensions.Http` / `Caching.Memory` / `Configuration.Binder` / `System.Configuration.ConfigurationManager` / `Microsoft.Data.Sqlite` 运行时依赖；实测 `CMS.Host.exe -d` 成功连接 Redis、预热 MySQL、加载 24 个插件、启动 Quartz 调度并监听 `:18000` HTTP1 与 `:18001` HTTP2 端口）、`CMS.Environment`、`CMS.EventBus`、`CMS.EventBus.InMemory`、`SYC.Threading`、`SYC.Tool.Redis`、`SYC.Tool.Redis.Abstractions`、`CMS.Core`、`CMS.Framework.*`、`SYC.*`
+- [x] **数据与工程层**：`CMS.Project*`、`CMS.ConfigDb*`、`CMS.RuntimeDb*`、`CMS.DataPersistence*`、`CMS.DBDynamicAccess*`、`CMS.TimeSeries*`
+- [x] **业务单元与插件层**：全部 24 个 `CMS.Plugin.*`（含 `CMS.Plugin.Scripts` 已从早期骨架对齐为完整 `host/CMS.Plugin.Scripts.dll` 控制器/执行器/SignalR/Roslyn 动态工作区实现，切换 Roslyn 4.6.0 NuGet 包，保留 `.proto` gRPC 契约）与对应 `CMS.Unit.*`（`host/` 托管 DLL 已通过 `ilspycmd` 无损反编译并切换 `<ProjectReference>`，[CMS.sln](file:///f:/working/priv/syc/soft/impl/src/CMS.sln) 全量编译 `0` 错误）
+- [x] **总控端与热插拔层**：`CMS.HotPlug.Core`、`CMS.HotPlug.Manager`、`CMS.Supervisor.Core`、`CMS.Supervisor.Api`、`CMS.Supervisor` 已映射 NuGet/WPF 依赖并修复 XAML/BAML 与代码生成冲突，全部纳入 [CMS.sln](file:///f:/working/priv/syc/soft/impl/src/CMS.sln) 且全量 `dotnet build` **0 错误**通过；实测 `CMS.Supervisor.exe` 可正常冷启动并稳定运行（无崩溃/报错）
+- [x] **Web 前端核心业务工程**：[CMS.Web](file:///f:/working/priv/syc/soft/impl/src/CMS.Web/package.json)（Vue 3.4 + Element Plus + Vue Router + Monaco Editor + ECharts + `@microsoft/signalr` + Vite 代理，已导入 `public/config.json` 并按 `wwwroot` 真实路由树还原登录/项目管理/运行调试/日志、`basis`/`vars`/`connection`/`data`/`history`/`alarm`/`externalDevice`/`automation`/`lang`/`spc`/`formula`/`ui` 等 12 个核心编辑器视图，以及可拖拽 UI 组态画布设计器与运行态画布渲染器；已接入 SignalR `/hubs/v1/variables`（`variablesChange` 实时变量推送 + 断线轮询兜底）与 `/hubs/v1/dataevent`（`BeginAlarmsEvent` 实时报警监听）；`npm run build` 17.24s 构建通过，且已实测 Vite `:5173` 代理转发 `/api/v1/*` 至 `CMS.Host` `:18000` 链路连通）
+
+## 二、排除 / 暂缓模块
+- [x] `SYC.SuperDog`：已还原为 net6.0 项目并纳入 `CMS.sln`，保留 `dog_net_windows` SDK 依赖；`CMS.Framework.Authorization` 已切换为 `<ProjectReference>` 引用；尚未进行加密狗硬件实测。
+- [x] `SYC.Authorization`：已还原为 net6.0 项目并纳入 `CMS.sln`；`CMS.Framework.Authorization` 与 `CMS.Unit.RuntimeValue` 均已切换为 `<ProjectReference>` 引用，全量 `dotnet build CMS.sln` 0 错误通过。
+- [x] **离线诊断分析工具**：`OLF`（`OLF.csproj`，ASP.NET Core 静态托管 + `/api/root` 接口，调用 `OLF.DataParse.exe`，已配置自动拷贝 `OLF.DataParse` 产物与 `wwwroot` 静态资源至输出目录）与 `OLF.DataParse`（`OLF.DataParse.csproj`，基于 `DuckDB.NET.Data.Full` 1.0.1 与 `Fast.Diagnostics.Traces.DuckDB` 1.2.0-preview.54 解析 `.ducktraces`/`.gz` 并生成 `.tree.bin`/`.exceptions.bin`/`.threadstack.bin`/`*_counter.json`/`root.json`），均已从 .NET 8 单文件 bundle 提取还原并加入 `CMS.sln`，全量 `dotnet build` 0 错误；已使用标准 `.ducktraces` 样本实测通过（成功生成 `F1.tree.bin`、`F1.exceptions.bin`、`F1.threadstack.bin` 与 `root.json`，`/api/root` 返回 `200`）
+- [x] **Electron 桌面端壳程序**：[CMS.Client](file:///f:/working/priv/syc/soft/impl/src/CMS.Client/package.json)（从 `ref-bin\client\resources\app` 还原完整 Electron 桌面端源码，含窗口管理、多屏识别、IPC 桥接、快捷键菜单、看门狗守护与飞书异常上报；已对 `config.js` 上报密钥脱敏并支持环境变量 / `config.local.js` 覆盖；已安装 392 个 npm 依赖并拉取 Electron `39.8.10` 二进制，23 个 JS 文件 `node -c` 语法检查通过；已迁移打包器至 `@electron/packager@20.3.1` 并成功打包生成 `dist\cms2-win32-x64\cms2.exe`，已修复空密钥导致飞书 SDK 启动崩溃问题，并与 `CMS.Host.exe -d` 联合启动实测存活通过）
+- [ ] ~~`siot` / `mysql` / `influxdb` / `redis` / `filebeat` / `HCNetSDKCom`~~（第三方组件，按约定直接引用）

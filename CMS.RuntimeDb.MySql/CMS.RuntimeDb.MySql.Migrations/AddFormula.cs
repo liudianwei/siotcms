@@ -1,0 +1,517 @@
+using System;
+using CMS.RuntimeDB;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Microsoft.EntityFrameworkCore.Migrations;
+using Microsoft.EntityFrameworkCore.Migrations.Operations;
+using Microsoft.EntityFrameworkCore.Migrations.Operations.Builders;
+
+namespace CMS.RuntimeDb.MySql.Migrations;
+
+[DbContext(typeof(RuntimeDbContext))]
+[Migration("20240522091048_AddFormula")]
+public class AddFormula : Migration
+{
+	protected override void Up(MigrationBuilder migrationBuilder)
+	{
+		migrationBuilder.CreateTable("formula", (ColumnsBuilder table) =>
+		{
+			OperationBuilder<AddColumnOperation> id = table.Column<long>("bigint", null, null, rowVersion: false, null, nullable: false, null, null, null, null, "Id").Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn);
+			int? maxLength = 255;
+			OperationBuilder<AddColumnOperation> name = table.Column<string>("varchar(255)", null, maxLength, rowVersion: false, null, nullable: false, null, null, null, null, "名称").Annotation("MySql:CharSet", "utf8mb4");
+			maxLength = 255;
+			OperationBuilder<AddColumnOperation> formula_set_id = table.Column<string>("varchar(255)", null, maxLength, rowVersion: false, null, nullable: false, null, null, null, null, "配方集Id").Annotation("MySql:CharSet", "utf8mb4");
+			OperationBuilder<AddColumnOperation> dynamic_fields = table.Column<string>("json", null, null, rowVersion: false, null, nullable: false, null, null, null, null, "配方动态字段").Annotation("MySql:CharSet", "utf8mb4");
+			maxLength = 255;
+			return new
+			{
+				id = id,
+				name = name,
+				formula_set_id = formula_set_id,
+				dynamic_fields = dynamic_fields,
+				updater_id = table.Column<string>("varchar(255)", null, maxLength, rowVersion: false, null, nullable: false, null, null, null, null, "更新人id").Annotation("MySql:CharSet", "utf8mb4"),
+				update_time = table.Column<DateTime>("datetime(6)", null, null, rowVersion: false, null, nullable: false, null, null, null, null, "更新时间")
+			};
+		}, null, table =>
+		{
+			table.PrimaryKey("pk_formula", x => x.id);
+		}, "运行时配方实体").Annotation("MySql:CharSet", "utf8mb4");
+		migrationBuilder.UpdateData("roles", "id", new Guid("1a52780a-c7ac-436c-8ede-aec80f8e6631"), "concurrency_stamp", "9721dcb0-ee62-40b6-bb9e-12fe7e048d32");
+	}
+
+	protected override void Down(MigrationBuilder migrationBuilder)
+	{
+		migrationBuilder.DropTable("formula");
+		migrationBuilder.UpdateData("roles", "id", new Guid("1a52780a-c7ac-436c-8ede-aec80f8e6631"), "concurrency_stamp", "36fc8387-ceb3-4236-8aa0-294b1ca9cba1");
+	}
+
+	protected override void BuildTargetModel(ModelBuilder modelBuilder)
+	{
+		modelBuilder.HasAnnotation("ProductVersion", "6.0.16").HasAnnotation("Relational:MaxIdentifierLength", 64);
+		modelBuilder.Entity("CMS.RuntimeDb.Models.Entities.CMSRole", (EntityTypeBuilder b) =>
+		{
+			b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("char(36)")
+				.HasColumnName("id")
+				.HasComment("主键");
+			b.Property<string>("ConcurrencyStamp").HasColumnType("longtext").HasColumnName("concurrency_stamp")
+				.HasComment("乐观锁");
+			b.Property<string>("Name").IsRequired().HasColumnType("varchar(255)")
+				.HasColumnName("name")
+				.HasComment("角色名");
+			b.Property<string>("NormalizedName").HasColumnType("longtext").HasColumnName("normalized_name")
+				.HasComment("角色名字");
+			b.Property<string>("Remark").IsRequired().HasMaxLength(255)
+				.HasColumnType("varchar(255)")
+				.HasColumnName("remark")
+				.HasComment("备注");
+			b.Property<int>("Sort").HasColumnType("int").HasColumnName("sort")
+				.HasComment("排序");
+			b.Property<DateTime>("UpdateTime").HasColumnType("datetime(6)").HasColumnName("update_time")
+				.HasComment("更新时间");
+			b.HasKey("Id").HasName("pk_roles");
+			b.HasIndex("Name").IsUnique().HasDatabaseName("ix_roles_name");
+			b.ToTable("roles", (string?)null);
+			b.HasComment("角色");
+			b.HasData(new
+			{
+				Id = new Guid("1a52780a-c7ac-436c-8ede-aec80f8e6631"),
+				ConcurrencyStamp = "9721dcb0-ee62-40b6-bb9e-12fe7e048d32",
+				Name = "Tourist",
+				NormalizedName = "TOURIST",
+				Remark = "",
+				Sort = 1,
+				UpdateTime = new DateTime(1970, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+			});
+		});
+		modelBuilder.Entity("CMS.RuntimeDb.Models.Entities.CMSRoleClaim", (EntityTypeBuilder b) =>
+		{
+			b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int")
+				.HasColumnName("id");
+			b.Property<string>("ClaimType").IsRequired().HasColumnType("varchar(255)")
+				.HasColumnName("claim_type")
+				.HasComment("权限类型");
+			b.Property<string>("ClaimValue").IsRequired().HasColumnType("longtext")
+				.HasColumnName("claim_value")
+				.HasComment("权限值");
+			b.Property<Guid>("RoleId").HasColumnType("char(36)").HasColumnName("role_id");
+			b.Property<byte>("Type").HasColumnType("tinyint unsigned").HasColumnName("type")
+				.HasComment("授权类型");
+			b.HasKey("Id").HasName("pk_role_claims");
+			b.HasIndex("RoleId", "ClaimType").IsUnique().HasDatabaseName("ix_role_claims_role_id_claim_type");
+			b.ToTable("role_claims", (string?)null);
+			b.HasComment("角色权限");
+		});
+		modelBuilder.Entity("CMS.RuntimeDb.Models.Entities.CMSUser", (EntityTypeBuilder b) =>
+		{
+			b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("char(36)")
+				.HasColumnName("id")
+				.HasComment("主键");
+			b.Property<int>("AccessFailedCount").HasColumnType("int").HasColumnName("access_failed_count")
+				.HasComment("登录失败次数");
+			b.Property<string>("ConcurrencyStamp").HasColumnType("longtext").HasColumnName("concurrency_stamp")
+				.HasComment("并发乐观锁");
+			b.Property<string>("Email").HasColumnType("longtext").HasColumnName("email")
+				.HasComment("邮件");
+			b.Property<bool>("EmailConfirmed").HasColumnType("tinyint(1)").HasColumnName("email_confirmed")
+				.HasComment("邮件确认");
+			b.Property<bool>("LockoutEnabled").HasColumnType("tinyint(1)").HasColumnName("lockout_enabled")
+				.HasComment("是否锁定用户");
+			b.Property<DateTimeOffset?>("LockoutEnd").HasColumnType("datetime(6)").HasColumnName("lockout_end")
+				.HasComment("锁住用户什么时候截至");
+			b.Property<string>("Name").IsRequired().HasMaxLength(255)
+				.HasColumnType("varchar(255)")
+				.HasColumnName("name")
+				.HasComment("姓名");
+			b.Property<string>("NormalizedEmail").HasColumnType("longtext").HasColumnName("normalized_email")
+				.HasComment("邮箱地址");
+			b.Property<string>("NormalizedUserName").HasColumnType("longtext").HasColumnName("normalized_user_name")
+				.HasComment("用户名");
+			b.Property<Guid>("OrganizationId").HasColumnType("char(36)").HasColumnName("organization_id")
+				.HasComment("组织架构Id，一个用户只关联一个");
+			b.Property<string>("PasswordHash").HasColumnType("longtext").HasColumnName("password_hash")
+				.HasComment("密码的hash");
+			b.Property<string>("PhoneNumber").HasColumnType("longtext").HasColumnName("phone_number")
+				.HasComment("手机号");
+			b.Property<bool>("PhoneNumberConfirmed").HasColumnType("tinyint(1)").HasColumnName("phone_number_confirmed")
+				.HasComment("手机是否已确认");
+			b.Property<string>("SecurityStamp").HasColumnType("longtext").HasColumnName("security_stamp")
+				.HasComment("乐观锁");
+			b.Property<int>("Sort").HasColumnType("int").HasColumnName("sort")
+				.HasComment("排序");
+			b.Property<bool>("TwoFactorEnabled").HasColumnType("tinyint(1)").HasColumnName("two_factor_enabled")
+				.HasComment("双因素工厂是否启用");
+			b.Property<DateTime>("UpdateTime").HasColumnType("datetime(6)").HasColumnName("update_time")
+				.HasComment("更新时间");
+			b.Property<string>("UserName").IsRequired().HasColumnType("varchar(255)")
+				.HasColumnName("user_name")
+				.HasComment("用户名");
+			b.HasKey("Id").HasName("pk_users");
+			b.HasIndex("UserName").IsUnique().HasDatabaseName("ix_users_user_name");
+			b.ToTable("users", (string?)null);
+			b.HasComment("用户信息");
+		});
+		modelBuilder.Entity("CMS.RuntimeDb.Models.Entities.CMSUserClaim", (EntityTypeBuilder b) =>
+		{
+			b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int")
+				.HasColumnName("id")
+				.HasComment("主键");
+			b.Property<string>("ClaimType").IsRequired().HasColumnType("varchar(255)")
+				.HasColumnName("claim_type")
+				.HasComment("权限类型");
+			b.Property<string>("ClaimValue").IsRequired().HasColumnType("longtext")
+				.HasColumnName("claim_value")
+				.HasComment("权限值");
+			b.Property<Guid>("UserId").HasColumnType("char(36)").HasColumnName("user_id")
+				.HasComment("对应的用户id");
+			b.HasKey("Id").HasName("pk_user_claims");
+			b.HasIndex("UserId", "ClaimType").IsUnique().HasDatabaseName("ix_user_claims_user_id_claim_type");
+			b.ToTable("user_claims", (string?)null);
+			b.HasComment("用户字段值");
+		});
+		modelBuilder.Entity("CMS.RuntimeDb.Models.Entities.CMSUserClaimDefinition", (EntityTypeBuilder b) =>
+		{
+			b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("char(36)")
+				.HasColumnName("id")
+				.HasComment("主键");
+			b.Property<string>("Name").IsRequired().HasMaxLength(255)
+				.HasColumnType("varchar(255)")
+				.HasColumnName("name")
+				.HasComment("字段名");
+			b.Property<string>("OptionsValue").IsRequired().HasColumnType("json")
+				.HasColumnName("options_value")
+				.HasComment("Options类型的选项");
+			b.Property<int>("Sort").HasColumnType("int").HasColumnName("sort")
+				.HasComment("排序");
+			b.Property<string>("Tips").IsRequired().HasMaxLength(255)
+				.HasColumnType("varchar(255)")
+				.HasColumnName("tips")
+				.HasComment("提示");
+			b.Property<byte>("Type").HasColumnType("tinyint unsigned").HasColumnName("type")
+				.HasComment("字段类型");
+			b.Property<DateTime>("UpdateTime").HasColumnType("datetime(6)").HasColumnName("update_time")
+				.HasComment("更新时间");
+			b.HasKey("Id").HasName("pk_cms_user_claim_definition");
+			b.HasIndex("Name").IsUnique().HasDatabaseName("ix_cms_user_claim_definition_name");
+			b.ToTable("cms_user_claim_definition", (string?)null);
+		});
+		modelBuilder.Entity("CMS.RuntimeDb.Models.Entities.CMSUserLogin", (EntityTypeBuilder b) =>
+		{
+			b.Property<Guid>("UserId").ValueGeneratedOnAdd().HasColumnType("char(36)")
+				.HasColumnName("user_id")
+				.HasComment("用户id");
+			b.Property<string>("LoginProvider").IsRequired().HasColumnType("longtext")
+				.HasColumnName("login_provider")
+				.HasComment("登录提供者");
+			b.Property<string>("ProviderDisplayName").IsRequired().HasColumnType("longtext")
+				.HasColumnName("provider_display_name")
+				.HasComment("登录提供者显示名字");
+			b.Property<string>("ProviderKey").IsRequired().HasColumnType("longtext")
+				.HasColumnName("provider_key")
+				.HasComment("提供者的键");
+			b.HasKey("UserId").HasName("pk_user_logins");
+			b.ToTable("user_logins", (string?)null);
+		});
+		modelBuilder.Entity("CMS.RuntimeDb.Models.Entities.CMSUserRole", (EntityTypeBuilder b) =>
+		{
+			b.Property<Guid>("UserId").HasColumnType("char(36)").HasColumnName("user_id")
+				.HasComment("用户id");
+			b.Property<Guid>("RoleId").HasColumnType("char(36)").HasColumnName("role_id")
+				.HasComment("角色id");
+			b.HasKey("UserId", "RoleId").HasName("pk_user_roles");
+			b.ToTable("user_roles", (string?)null);
+			b.HasComment("用户角色，一个用户有多个角色");
+		});
+		modelBuilder.Entity("CMS.RuntimeDb.Models.Entities.CMSUserToken", (EntityTypeBuilder b) =>
+		{
+			b.Property<Guid>("UserId").ValueGeneratedOnAdd().HasColumnType("char(36)")
+				.HasColumnName("user_id")
+				.HasComment("用户id");
+			b.Property<string>("LoginProvider").HasColumnType("longtext").HasColumnName("login_provider")
+				.HasComment("登录提供者");
+			b.Property<string>("Name").HasColumnType("longtext").HasColumnName("name")
+				.HasComment("token名字");
+			b.Property<string>("Value").HasColumnType("longtext").HasColumnName("value")
+				.HasComment("token值");
+			b.HasKey("UserId").HasName("pk_user_tokens");
+			b.ToTable("user_tokens", (string?)null);
+			b.HasComment("用户token表");
+		});
+		modelBuilder.Entity("CMS.RuntimeDb.Models.Entities.DeviceLog", (EntityTypeBuilder b) =>
+		{
+			b.Property<long>("Id").ValueGeneratedOnAdd().HasColumnType("bigint")
+				.HasColumnName("id")
+				.HasComment("主键");
+			b.Property<string>("Device").IsRequired().HasMaxLength(255)
+				.HasColumnType("varchar(255)")
+				.HasColumnName("device")
+				.HasComment("操作设备");
+			b.Property<string>("DynamicParams").IsRequired().HasColumnType("json")
+				.HasColumnName("dynamic_params")
+				.HasComment("可变参数，例如变量名");
+			b.Property<string>("Group").IsRequired().HasMaxLength(255)
+				.HasColumnType("varchar(255)")
+				.HasColumnName("group")
+				.HasComment("变量组");
+			b.Property<string>("Operator").IsRequired().HasMaxLength(255)
+				.HasColumnType("varchar(255)")
+				.HasColumnName("operator")
+				.HasComment("操作者");
+			b.Property<DateTime>("RecordTime").HasColumnType("datetime(0)").HasColumnName("record_time")
+				.HasComment("记录时间，设为0是因为精度只需要到秒即可");
+			b.Property<string>("TagDescription").IsRequired().HasMaxLength(255)
+				.HasColumnType("varchar(255)")
+				.HasColumnName("tag_description")
+				.HasComment("变量描述");
+			b.Property<string>("TagName").IsRequired().HasMaxLength(255)
+				.HasColumnType("varchar(255)")
+				.HasColumnName("tag_name")
+				.HasComment("变量名");
+			b.Property<byte>("Type").HasColumnType("tinyint unsigned").HasColumnName("type")
+				.HasComment("操作类型");
+			b.HasKey("Id").HasName("pk_device_log");
+			b.HasIndex("RecordTime").HasDatabaseName("ix_device_log_record_time");
+			b.ToTable("device_log", (string?)null);
+			b.HasComment("设备日志");
+		});
+		modelBuilder.Entity("CMS.RuntimeDb.Models.Entities.Formulas.RuntimeFormula", (EntityTypeBuilder b) =>
+		{
+			b.Property<long>("Id").ValueGeneratedOnAdd().HasColumnType("bigint")
+				.HasColumnName("id")
+				.HasComment("Id");
+			b.Property<string>("DynamicFields").IsRequired().HasColumnType("json")
+				.HasColumnName("dynamic_fields")
+				.HasComment("配方动态字段");
+			b.Property<string>("FormulaSetId").IsRequired().HasMaxLength(255)
+				.HasColumnType("varchar(255)")
+				.HasColumnName("formula_set_id")
+				.HasComment("配方集Id");
+			b.Property<string>("Name").IsRequired().HasMaxLength(255)
+				.HasColumnType("varchar(255)")
+				.HasColumnName("name")
+				.HasComment("名称");
+			b.Property<DateTime>("UpdateTime").HasColumnType("datetime(6)").HasColumnName("update_time")
+				.HasComment("更新时间");
+			b.Property<string>("UpdaterId").IsRequired().HasMaxLength(255)
+				.HasColumnType("varchar(255)")
+				.HasColumnName("updater_id")
+				.HasComment("更新人id");
+			b.HasKey("Id").HasName("pk_formula");
+			b.ToTable("formula", (string?)null);
+			b.HasComment("运行时配方实体");
+		});
+		modelBuilder.Entity("CMS.RuntimeDb.Models.Entities.LoginLog", (EntityTypeBuilder b) =>
+		{
+			b.Property<long>("Id").ValueGeneratedOnAdd().HasColumnType("bigint")
+				.HasColumnName("id")
+				.HasComment("主键");
+			b.Property<string>("Operator").IsRequired().HasMaxLength(255)
+				.HasColumnType("varchar(255)")
+				.HasColumnName("operator")
+				.HasComment("操作者");
+			b.Property<DateTime>("RecordTime").HasColumnType("datetime(0)").HasColumnName("record_time")
+				.HasComment("记录时间，设为0是因为精度只需要到秒即可");
+			b.Property<byte>("Type").HasColumnType("tinyint unsigned").HasColumnName("type")
+				.HasComment("操作类型");
+			b.HasKey("Id").HasName("pk_login_log");
+			b.HasIndex("RecordTime").HasDatabaseName("ix_login_log_record_time");
+			b.ToTable("login_log", (string?)null);
+			b.HasComment("登录日志");
+		});
+		modelBuilder.Entity("CMS.RuntimeDb.Models.Entities.ModuleLog", (EntityTypeBuilder b) =>
+		{
+			b.Property<long>("Id").ValueGeneratedOnAdd().HasColumnType("bigint")
+				.HasColumnName("id")
+				.HasComment("主键");
+			b.Property<string>("DynamicParams").IsRequired().HasColumnType("json")
+				.HasColumnName("dynamic_params")
+				.HasComment("可变参数");
+			b.Property<string>("ModuleKey").IsRequired().HasMaxLength(255)
+				.HasColumnType("varchar(255)")
+				.HasColumnName("module_key")
+				.HasComment("模块名的key");
+			b.Property<string>("Operator").IsRequired().HasMaxLength(255)
+				.HasColumnType("varchar(255)")
+				.HasColumnName("operator")
+				.HasComment("操作者");
+			b.Property<DateTime>("RecordTime").HasColumnType("datetime(0)").HasColumnName("record_time")
+				.HasComment("记录时间，设为0是因为精度只需要到秒即可");
+			b.Property<string>("Target").IsRequired().HasColumnType("longtext")
+				.HasColumnName("target")
+				.HasComment("操作对象");
+			b.Property<byte>("Type").HasColumnType("tinyint unsigned").HasColumnName("type")
+				.HasComment("操作类型");
+			b.HasKey("Id").HasName("pk_module_log");
+			b.HasIndex("RecordTime").HasDatabaseName("ix_module_log_record_time");
+			b.ToTable("module_log", (string?)null);
+			b.HasComment("模块日志");
+		});
+		modelBuilder.Entity("CMS.RuntimeDb.Models.Entities.Organization", (EntityTypeBuilder b) =>
+		{
+			b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("char(36)")
+				.HasColumnName("id")
+				.HasComment("主键");
+			b.Property<string>("Description").IsRequired().HasMaxLength(255)
+				.HasColumnType("varchar(255)")
+				.HasColumnName("description")
+				.HasComment("描述");
+			b.Property<string>("Name").IsRequired().HasMaxLength(255)
+				.HasColumnType("varchar(255)")
+				.HasColumnName("name")
+				.HasComment("名称");
+			b.Property<Guid>("ParentId").HasColumnType("char(36)").HasColumnName("parent_id")
+				.HasComment("上级部门id");
+			b.Property<Guid>("RoleId").HasColumnType("char(36)").HasColumnName("role_id")
+				.HasComment("关联的角色id");
+			b.Property<int>("Sort").HasColumnType("int").HasColumnName("sort")
+				.HasComment("排序");
+			b.Property<DateTime>("UpdateTime").HasColumnType("datetime(6)").HasColumnName("update_time")
+				.HasComment("更新时间");
+			b.HasKey("Id").HasName("pk_organization");
+			b.HasIndex("Name", "ParentId").IsUnique().HasDatabaseName("ix_organization_name_parent_id");
+			b.ToTable("organization", (string?)null);
+			b.HasComment("组织架构");
+		});
+		modelBuilder.Entity("CMS.Unit.RuntimeValue.Models.Entities.VarData", (EntityTypeBuilder b) =>
+		{
+			b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int")
+				.HasColumnName("id")
+				.HasComment("主键");
+			b.Property<DateTime>("CreateTime").HasColumnType("datetime(6)").HasColumnName("create_time")
+				.HasComment("创建数据时间");
+			b.Property<string>("ExitClientValue").HasColumnType("longtext").HasColumnName("exit_client_value")
+				.HasComment("客户端退出值");
+			b.Property<string>("ExitValue").HasColumnType("longtext").HasColumnName("exit_value")
+				.HasComment("退出值");
+			b.Property<DateTime>("UpdateTime").HasColumnType("datetime(6)").HasColumnName("update_time")
+				.HasComment("更新数据时间");
+			b.HasKey("Id").HasName("pk_var_data");
+			b.ToTable("var_data", (string?)null);
+			b.HasComment("变量信息");
+		});
+		modelBuilder.Entity("CMS.Unit.Trend.Models.Curve", (EntityTypeBuilder b) =>
+		{
+			b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int")
+				.HasColumnName("id")
+				.HasComment("主键");
+			b.Property<string>("Color").IsRequired().HasMaxLength(10)
+				.HasColumnType("varchar(10)")
+				.HasColumnName("color")
+				.HasComment("颜色");
+			b.Property<DateTime>("CreateTime").HasColumnType("datetime(6)").HasColumnName("create_time")
+				.HasComment("创建数据时间");
+			b.Property<int>("CurveGroupId").HasColumnType("int").HasColumnName("curve_group_id")
+				.HasComment("曲线组Id");
+			b.Property<string>("Name").IsRequired().HasMaxLength(50)
+				.HasColumnType("varchar(50)")
+				.HasColumnName("name")
+				.HasComment("名称");
+			b.Property<ushort>("Partition").HasColumnType("smallint unsigned").HasColumnName("partition")
+				.HasComment("分区");
+			b.Property<int>("SortOrder").HasColumnType("int").HasColumnName("sort_order")
+				.HasComment("排序");
+			b.Property<string>("TagName").IsRequired().HasMaxLength(50)
+				.HasColumnType("varchar(50)")
+				.HasColumnName("tag_name")
+				.HasComment("变量名");
+			b.Property<DateTime>("UpdateTime").HasColumnType("datetime(6)").HasColumnName("update_time")
+				.HasComment("更新数据时间");
+			b.Property<ushort>("YAxis").HasColumnType("smallint unsigned").HasColumnName("y_axis")
+				.HasComment("Y轴");
+			b.HasKey("Id").HasName("pk_curve");
+			b.ToTable("curve", (string?)null);
+			b.HasComment("曲线");
+		});
+		modelBuilder.Entity("CMS.Unit.Trend.Models.CurveBusinessLabel", (EntityTypeBuilder b) =>
+		{
+			b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int")
+				.HasColumnName("id")
+				.HasComment("主键");
+			b.Property<DateTime>("CreateTime").HasColumnType("datetime(6)").HasColumnName("create_time")
+				.HasComment("创建数据时间");
+			b.Property<int>("CurveGroupId").HasColumnType("int").HasColumnName("curve_group_id")
+				.HasComment("曲线组Id");
+			b.Property<bool>("IsAttachAnnotation").HasColumnType("tinyint(1)").HasColumnName("is_attach_annotation")
+				.HasComment("是否附件曲线标注");
+			b.Property<bool>("IsHistory").HasColumnType("tinyint(1)").HasColumnName("is_history")
+				.HasComment("是否历史曲线查询");
+			b.Property<bool>("IsRealTime").HasColumnType("tinyint(1)").HasColumnName("is_real_time")
+				.HasComment("是否实时曲线绘制");
+			b.Property<string>("Name").IsRequired().HasMaxLength(50)
+				.HasColumnType("varchar(50)")
+				.HasColumnName("name")
+				.HasComment("名称");
+			b.Property<int>("SortOrder").HasColumnType("int").HasColumnName("sort_order")
+				.HasComment("排序");
+			b.Property<string>("TagName").IsRequired().HasMaxLength(50)
+				.HasColumnType("varchar(50)")
+				.HasColumnName("tag_name")
+				.HasComment("变量名");
+			b.Property<int>("Type").HasColumnType("int").HasColumnName("type")
+				.HasComment("业务标签类型");
+			b.Property<DateTime>("UpdateTime").HasColumnType("datetime(6)").HasColumnName("update_time")
+				.HasComment("更新数据时间");
+			b.HasKey("Id").HasName("pk_curve_business_label");
+			b.ToTable("curve_business_label", (string?)null);
+			b.HasComment("曲线业务标签");
+		});
+		modelBuilder.Entity("CMS.Unit.Trend.Models.CurveGroup", (EntityTypeBuilder b) =>
+		{
+			b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int")
+				.HasColumnName("id")
+				.HasComment("主键");
+			b.Property<DateTime>("CreateTime").HasColumnType("datetime(6)").HasColumnName("create_time")
+				.HasComment("创建数据时间");
+			b.Property<string>("Name").IsRequired().HasMaxLength(50)
+				.HasColumnType("varchar(50)")
+				.HasColumnName("name")
+				.HasComment("名称");
+			b.Property<string>("RealTimeClearSignal").HasMaxLength(50).HasColumnType("varchar(50)")
+				.HasColumnName("real_time_clear_signal")
+				.HasComment("实时清除信号");
+			b.Property<int>("RealTimeClearSignalRule").HasMaxLength(10).HasColumnType("int")
+				.HasColumnName("real_time_clear_signal_rule")
+				.HasComment("实时清除信号-判断规则");
+			b.Property<int>("RealTimeRenderFreq").HasMaxLength(50).HasColumnType("int")
+				.HasColumnName("real_time_render_freq")
+				.HasComment("实时绘制频率-值");
+			b.Property<string>("RealTimeRenderFreqUnit").IsRequired().HasMaxLength(5)
+				.HasColumnType("varchar(5)")
+				.HasColumnName("real_time_render_freq_unit")
+				.HasComment("实时绘制频率-单位");
+			b.Property<string>("RealTimeRenderSignal").HasMaxLength(50).HasColumnType("varchar(50)")
+				.HasColumnName("real_time_render_signal")
+				.HasComment("实时绘制信号");
+			b.Property<int>("RealTimeRenderSignalRule").HasMaxLength(10).HasColumnType("int")
+				.HasColumnName("real_time_render_signal_rule")
+				.HasComment("实时绘制信号-判断规则");
+			b.Property<bool>("RealTimeSignalEnabled").HasColumnType("tinyint(1)").HasColumnName("real_time_signal_enabled")
+				.HasComment("启用实时绘制信号/清除信号");
+			b.Property<int>("SortOrder").HasColumnType("int").HasColumnName("sort_order")
+				.HasComment("排序");
+			b.Property<DateTime>("UpdateTime").HasColumnType("datetime(6)").HasColumnName("update_time")
+				.HasComment("更新数据时间");
+			b.HasKey("Id").HasName("pk_curve_group");
+			b.ToTable("curve_group", (string?)null);
+			b.HasComment("曲线组");
+		});
+		modelBuilder.Entity("CMS.Unit.Trend.Models.CurveGroupTrigger", (EntityTypeBuilder b) =>
+		{
+			b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int")
+				.HasColumnName("id")
+				.HasComment("主键");
+			b.Property<DateTime>("CreateTime").HasColumnType("datetime(6)").HasColumnName("create_time")
+				.HasComment("创建数据时间");
+			b.Property<int>("CurveGroupId").HasColumnType("int").HasColumnName("curve_group_id")
+				.HasComment("曲线组Id");
+			b.Property<DateTime?>("RealTimeRenderSignalLastTriggerTime").HasColumnType("datetime(6)").HasColumnName("real_time_render_signal_last_trigger_time")
+				.HasComment("实时绘制信号-上一次触发时间");
+			b.Property<DateTime>("UpdateTime").HasColumnType("datetime(6)").HasColumnName("update_time")
+				.HasComment("更新数据时间");
+			b.HasKey("Id").HasName("pk_curve_group_trigger");
+			b.ToTable("curve_group_trigger", (string?)null);
+			b.HasComment("曲线组-触发时间表，只能单独出来，否则前端修改与后台服务同时修改会导致数据覆盖");
+		});
+	}
+}

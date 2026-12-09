@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CMS.Unit.Scripts.Abstractions</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="Grpc.Net.Client">
+      <HintPath>..\..\CMS Editor 25H2\host\Grpc.Net.Client.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\CMS.Unit.Scripts.Models\CMS.Unit.Scripts.Models.csproj" />
+  </ItemGroup>
+</Project>

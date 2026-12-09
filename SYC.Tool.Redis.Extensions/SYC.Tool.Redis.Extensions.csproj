@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>SYC.Tool.Redis.Extensions</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\SYC.Tool.Redis.Abstractions\SYC.Tool.Redis.Abstractions.csproj" />
+    <Reference Include="StackExchange.Redis">
+      <HintPath>..\..\CMS Editor 25H2\host\StackExchange.Redis.dll</HintPath>
+    </Reference>
+    <ProjectReference Include="..\SYC.Tool.Redis\SYC.Tool.Redis.csproj" />
+  </ItemGroup>
+</Project>

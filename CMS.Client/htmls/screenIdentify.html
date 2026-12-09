@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CMS2.0</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        position: relative;
+        background-color: #fff;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      #app {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+      }
+      .page {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-content: center;
+        justify-content: center;
+        align-items: center;
+        font-size: 150px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      const url = new URL(location)
+      let windowArea = JSON.parse(url.searchParams.get('windowArea'))
+      let app = document.getElementById('app')
+      windowArea.primaryDisplay.map((item, idx) => {
+        let node = document.createElement('div')
+        // 左上角应用屏 x < 0 时，需减去所有屏幕的第一个屏x
+        node.style.left = item.bounds.x - windowArea.bounds.x + 'px'
+        node.style.top = item.bounds.y - windowArea.bounds.y + 'px'
+        node.style.width = item.bounds.width + 'px'
+        node.style.height = item.bounds.height + 'px'
+
+        node.innerText = idx + 1
+        node.className = 'page'
+        app.append(node)
+      })
+    </script>
+  </body>
+</html>

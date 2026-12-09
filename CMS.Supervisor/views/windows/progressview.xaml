@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ui:UiWindow x:Class="CMS.Supervisor.ProgressView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:CMS.Supervisor" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:lang="https://github.com/Cricle/Ao.Lang" xmlns:controls="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui" controls:UiWindow.ExtendsContentIntoTitleBar="True" controls:UiWindow.WindowBackdropType="Mica" controls:UiWindow.WindowCornerPreference="Round" Window.SizeToContent="Height" Window.WindowStartupLocation="CenterScreen" Width="420">
+  <Control.Background>
+    <markup:ThemeResourceExtension xmlns:markup="clr-namespace:Wpf.Ui.Markup;assembly=Wpf.Ui" ResourceKey="ApplicationBackgroundBrush" />
+  </Control.Background>
+  <Grid Background="{DynamicResource ControlFillColorDefaultBrush}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="auto" />
+      <RowDefinition />
+      <RowDefinition Height="auto" />
+    </Grid.RowDefinitions>
+    <controls:TitleBar Control.FontSize="15" Grid.Row="0" ForceShutdown="False" MinimizeToTray="False" ShowHelp="False" ShowMaximize="False" ShowMinimize="False" UseSnapLayout="False" Title="{Binding Title}">
+      <Control.Background>
+        <ThemeResourceExtension xmlns="clr-namespace:Wpf.Ui.Markup;assembly=Wpf.Ui" ResourceKey="ApplicationBackgroundBrush" />
+      </Control.Background>
+      <!--Unknown connection ID: 1-->
+    </controls:TitleBar>
+    <Grid Margin="30 30" Row="1">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="auto" />
+        <RowDefinition />
+        <RowDefinition Height="auto" />
+      </Grid.RowDefinitions>
+      <TextBlock Text="{Binding Message}" />
+      <ProgressBar Grid.Row="1" Value="{Binding ProcessPercentage}" />
+      <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0 10">
+        <controls:Button Margin="0,0,16,0" Width="90" Height="26" Appearance="Secondary" Control.Padding="0,0">
+          <ContentControl.Content>
+            <wpf:Lang xmlns:wpf="clr-namespace:Ao.Lang.Wpf;assembly=Ao.Lang.Wpf" Key="Plugin:Cancel" />
+          </ContentControl.Content>
+          <!--Unknown connection ID: 2-->
+        </controls:Button>
+      </StackPanel>
+    </Grid>
+  </Grid>
+</ui:UiWindow>
